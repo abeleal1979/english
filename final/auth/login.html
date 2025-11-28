@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - English Test Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full space-y-8 p-8">
+        <!-- Header -->
+        <div class="text-center">
+            <a href="../index.html" class="inline-block">
+                <h1 class="text-3xl font-bold text-primary mb-2">English Test Prep</h1>
+            </a>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Welcome Back</h2>
+            <p class="text-gray-600">Sign in to continue your learning journey</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <form id="loginForm" class="space-y-6">
+                <!-- Email Field -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                        Email Address
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-envelope text-gray-400"></i>
+                        </div>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required
+                            class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                            placeholder="Enter your email"
+                        >
+                    </div>
+                    <div id="emailError" class="text-red-500 text-sm mt-1 hidden"></div>
+                </div>
+
+                <!-- Password Field -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-400"></i>
+                        </div>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            required
+                            class="block w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                            placeholder="Enter your password"
+                        >
+                        <button 
+                            type="button" 
+                            id="togglePassword"
+                            class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                        >
+                            <i class="fas fa-eye text-gray-400 hover:text-gray-600"></i>
+                        </button>
+                    </div>
+                    <div id="passwordError" class="text-red-500 text-sm mt-1 hidden"></div>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input 
+                            id="remember" 
+                            name="remember" 
+                            type="checkbox" 
+                            class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded"
+                        >
+                        <label for="remember" class="ml-2 block text-sm text-gray-700">
+                            Remember me
+                        </label>
+                    </div>
+                    <a href="./forgot-password.html" class="text-sm text-primary hover:text-secondary transition-colors">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    id="loginBtn"
+                    class="w-full bg-primary hover:bg-secondary text-white py-3 px-4 rounded-lg font-semibold transition-colors focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                >
+                    <span id="loginBtnText">Sign In</span>
+                    <i id="loginSpinner" class="fas fa-spinner fa-spin ml-2 hidden"></i>
+                </button>
+
+                <!-- Error Message -->
+                <div id="loginError" class="text-red-500 text-sm text-center hidden"></div>
+            </form>
+
+            <!-- Divider -->
+            <div class="mt-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">Don't have an account?</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Link -->
+            <div class="mt-6 text-center">
+                <a href="./register.html" class="text-primary hover:text-secondary font-semibold transition-colors">
+                    Create a new account
+                </a>
+            </div>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="text-center">
+            <a href="../index.html" class="text-gray-600 hover:text-gray-800 transition-colors">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            if (AuthManager.isLoggedIn()) {
+                window.location.href = '../dashboard/index.html';
+                return;
+            }
+
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const togglePasswordBtn = document.getElementById('togglePassword');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginBtnText = document.getElementById('loginBtnText');
+            const loginSpinner = document.getElementById('loginSpinner');
+            const loginError = document.getElementById('loginError');
+
+            // Toggle password visibility
+            togglePasswordBtn.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-eye');
+                icon.classList.toggle('fa-eye-slash');
+            });
+
+            // Form validation
+            function validateEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            function showFieldError(fieldId, message) {
+                const errorElement = document.getElementById(fieldId + 'Error');
+                const inputElement = document.getElementById(fieldId);
+                
+                errorElement.textContent = message;
+                errorElement.classList.remove('hidden');
+                inputElement.classList.add('border-red-500');
+            }
+
+            function clearFieldError(fieldId) {
+                const errorElement = document.getElementById(fieldId + 'Error');
+                const inputElement = document.getElementById(fieldId);
+                
+                errorElement.classList.add('hidden');
+                inputElement.classList.remove('border-red-500');
+            }
+
+            function showLoginError(message) {
+                loginError.textContent = message;
+                loginError.classList.remove('hidden');
+            }
+
+            function clearLoginError() {
+                loginError.classList.add('hidden');
+            }
+
+            // Clear errors on input
+            emailInput.addEventListener('input', () => clearFieldError('email'));
+            passwordInput.addEventListener('input', () => clearFieldError('password'));
+
+            // Form submission
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Clear previous errors
+                clearFieldError('email');
+                clearFieldError('password');
+                clearLoginError();
+
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+                const remember = document.getElementById('remember').checked;
+
+                let hasErrors = false;
+
+                // Validate email
+                if (!email) {
+                    showFieldError('email', 'Email is required');
+                    hasErrors = true;
+                } else if (!validateEmail(email)) {
+                    showFieldError('email', 'Please enter a valid email address');
+                    hasErrors = true;
+                }
+
+                // Validate password
+                if (!password) {
+                    showFieldError('password', 'Password is required');
+                    hasErrors = true;
+                } else if (password.length < 6) {
+                    showFieldError('password', 'Password must be at least 6 characters');
+                    hasErrors = true;
+                }
+
+                if (hasErrors) {
+                    return;
+                }
+
+                // Show loading state
+                loginBtn.disabled = true;
+                loginBtnText.textContent = 'Signing In...';
+                loginSpinner.classList.remove('hidden');
+
+                try {
+                    // Simulate API call delay
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+
+                    // Attempt login
+                    const loginResult = AuthManager.login(email, password, remember);
+                    
+                    if (loginResult.success) {
+                        // Redirect to dashboard
+                        window.location.href = '../dashboard/index.html';
+                    } else {
+                        showLoginError(loginResult.message);
+                    }
+                } catch (error) {
+                    showLoginError('An unexpected error occurred. Please try again.');
+                } finally {
+                    // Reset button state
+                    loginBtn.disabled = false;
+                    loginBtnText.textContent = 'Sign In';
+                    loginSpinner.classList.add('hidden');
+                }
+            });
+
+            // Demo account info (for testing)
+            const demoInfo = document.createElement('div');
+            demoInfo.className = 'mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800';
+            demoInfo.innerHTML = `
+                <strong>Demo Account:</strong><br>
+                Email: demo@example.com<br>
+                Password: demo123
+            `;
+            document.querySelector('.bg-white').appendChild(demoInfo);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+{
+  "level": "B2",
+  "name": "Upper-Intermediate B2",
+  "description": "Independent user level - vantage",
+  "vocabulary_count": 1500,
+  "exercises": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "word": "laws",
+      "question": "What does 'laws' mean?",
+      "options": [
+        "Definition A for laws",
+        "Definition B for laws",
+        "Definition C for laws",
+        "Definition D for laws"
+      ],
+      "correct_answer": 0,
+      "explanation": "'laws' is a common English word at B2 level."
+    },
+    {
+      "id": 2,
+      "type": "multiple_choice",
+      "word": "changed",
+      "question": "What does 'changed' mean?",
+      "options": [
+        "Definition A for changed",
+        "Definition B for changed",
+        "Definition C for changed",
+        "Definition D for changed"
+      ],
+      "correct_answer": 0,
+      "explanation": "'changed' is a common English word at B2 level."
+    },
+    {
+      "id": 3,
+      "type": "multiple_choice",
+      "word": "pet",
+      "question": "What does 'pet' mean?",
+      "options": [
+        "Definition A for pet",
+        "Definition B for pet",
+        "Definition C for pet",
+        "Definition D for pet"
+      ],
+      "correct_answer": 0,
+      "explanation": "'pet' is a common English word at B2 level."
+    },
+    {
+      "id": 4,
+      "type": "multiple_choice",
+      "word": "heard",
+      "question": "What does 'heard' mean?",
+      "options": [
+        "Definition A for heard",
+        "Definition B for heard",
+        "Definition C for heard",
+        "Definition D for heard"
+      ],
+      "correct_answer": 0,
+      "explanation": "'heard' is a common English word at B2 level."
+    },
+    {
+      "id": 5,
+      "type": "multiple_choice",
+      "word": "begin",
+      "question": "What does 'begin' mean?",
+      "options": [
+        "Definition A for begin",
+        "Definition B for begin",
+        "Definition C for begin",
+        "Definition D for begin"
+      ],
+      "correct_answer": 0,
+      "explanation": "'begin' is a common English word at B2 level."
+    },
+    {
+      "id": 6,
+      "type": "multiple_choice",
+      "word": "individuals",
+      "question": "What does 'individuals' mean?",
+      "options": [
+        "Definition A for individuals",
+        "Definition B for individuals",
+        "Definition C for individuals",
+        "Definition D for individuals"
+      ],
+      "correct_answer": 0,
+      "explanation": "'individuals' is a common English word at B2 level."
+    },
+    {
+      "id": 7,
+      "type": "multiple_choice",
+      "word": "colorado",
+      "question": "What does 'colorado' mean?",
+      "options": [
+        "Definition A for colorado",
+        "Definition B for colorado",
+        "Definition C for colorado",
+        "Definition D for colorado"
+      ],
+      "correct_answer": 0,
+      "explanation": "'colorado' is a common English word at B2 level."
+    },
+    {
+      "id": 8,
+      "type": "multiple_choice",
+      "word": "royal",
+      "question": "What does 'royal' mean?",
+      "options": [
+        "Definition A for royal",
+        "Definition B for royal",
+        "Definition C for royal",
+        "Definition D for royal"
+      ],
+      "correct_answer": 0,
+      "explanation": "'royal' is a common English word at B2 level."
+    },
+    {
+      "id": 9,
+      "type": "multiple_choice",
+      "word": "clean",
+      "question": "What does 'clean' mean?",
+      "options": [
+        "Definition A for clean",
+        "Definition B for clean",
+        "Definition C for clean",
+        "Definition D for clean"
+      ],
+      "correct_answer": 0,
+      "explanation": "'clean' is a common English word at B2 level."
+    },
+    {
+      "id": 10,
+      "type": "multiple_choice",
+      "word": "switch",
+      "question": "What does 'switch' mean?",
+      "options": [
+        "Definition A for switch",
+        "Definition B for switch",
+        "Definition C for switch",
+        "Definition D for switch"
+      ],
+      "correct_answer": 0,
+      "explanation": "'switch' is a common English word at B2 level."
+    },
+    {
+      "id": 11,
+      "type": "multiple_choice",
+      "word": "russian",
+      "question": "What does 'russian' mean?",
+      "options": [
+        "Definition A for russian",
+        "Definition B for russian",
+        "Definition C for russian",
+        "Definition D for russian"
+      ],
+      "correct_answer": 0,
+      "explanation": "'russian' is a common English word at B2 level."
+    },
+    {
+      "id": 12,
+      "type": "multiple_choice",
+      "word": "largest",
+      "question": "What does 'largest' mean?",
+      "options": [
+        "Definition A for largest",
+        "Definition B for largest",
+        "Definition C for largest",
+        "Definition D for largest"
+      ],
+      "correct_answer": 0,
+      "explanation": "'largest' is a common English word at B2 level."
+    },
+    {
+      "id": 13,
+      "type": "multiple_choice",
+      "word": "african",
+      "question": "What does 'african' mean?",
+      "options": [
+        "Definition A for african",
+        "Definition B for african",
+        "Definition C for african",
+        "Definition D for african"
+      ],
+      "correct_answer": 0,
+      "explanation": "'african' is a common English word at B2 level."
+    },
+    {
+      "id": 14,
+      "type": "multiple_choice",
+      "word": "guy",
+      "question": "What does 'guy' mean?",
+      "options": [
+        "Definition A for guy",
+        "Definition B for guy",
+        "Definition C for guy",
+        "Definition D for guy"
+      ],
+      "correct_answer": 0,
+      "explanation": "'guy' is a common English word at B2 level."
+    },
+    {
+      "id": 15,
+      "type": "multiple_choice",
+      "word": "titles",
+      "question": "What does 'titles' mean?",
+      "options": [
+        "Definition A for titles",
+        "Definition B for titles",
+        "Definition C for titles",
+        "Definition D for titles"
+      ],
+      "correct_answer": 0,
+      "explanation": "'titles' is a common English word at B2 level."
+    }
+  ]
+}

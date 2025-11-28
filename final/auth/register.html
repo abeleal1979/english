@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - English Test Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen py-8">
+    <div class="max-w-2xl mx-auto px-4">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <a href="../index.html" class="inline-block">
+                <h1 class="text-3xl font-bold text-primary mb-2">English Test Prep</h1>
+            </a>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Create Your Account</h2>
+            <p class="text-gray-600">Join thousands of learners improving their English proficiency</p>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <!-- Selected Plan Display -->
+            <div id="selectedPlanDisplay" class="mb-8 p-4 bg-blue-50 border border-blue-200 rounded-lg hidden">
+                <h3 class="text-lg font-semibold text-blue-900 mb-2">Selected Plan</h3>
+                <div id="planDetails" class="text-blue-800"></div>
+            </div>
+
+            <form id="registerForm" class="space-y-6">
+                <!-- Personal Information -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">
+                            First Name *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            name="firstName" 
+                            required
+                            class="block w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                            placeholder="Enter your first name"
+                        >
+                        <div id="firstNameError" class="text-red-500 text-sm mt-1 hidden"></div>
+                    </div>
+
+                    <div>
+                        <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">
+                            Last Name *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            name="lastName" 
+                            required
+                            class="block w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                            placeholder="Enter your last name"
+                        >
+                        <div id="lastNameError" class="text-red-500 text-sm mt-1 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                        Email Address *
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-envelope text-gray-400"></i>
+                        </div>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required
+                            class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                            placeholder="Enter your email address"
+                        >
+                    </div>
+                    <div id="emailError" class="text-red-500 text-sm mt-1 hidden"></div>
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                        Password *
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-400"></i>
+                        </div>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            required
+                            class="block w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                            placeholder="Create a password (min. 6 characters)"
+                        >
+                        <button 
+                            type="button" 
+                            id="togglePassword"
+                            class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                        >
+                            <i class="fas fa-eye text-gray-400 hover:text-gray-600"></i>
+                        </button>
+                    </div>
+                    <div id="passwordError" class="text-red-500 text-sm mt-1 hidden"></div>
+                    <div class="mt-2">
+                        <div class="text-sm text-gray-600">Password strength:</div>
+                        <div class="mt-1 flex space-x-1">
+                            <div id="strength1" class="h-2 w-1/4 bg-gray-200 rounded"></div>
+                            <div id="strength2" class="h-2 w-1/4 bg-gray-200 rounded"></div>
+                            <div id="strength3" class="h-2 w-1/4 bg-gray-200 rounded"></div>
+                            <div id="strength4" class="h-2 w-1/4 bg-gray-200 rounded"></div>
+                        </div>
+                        <div id="strengthText" class="text-sm text-gray-500 mt-1">Enter a password</div>
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div>
+                    <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">
+                        Confirm Password *
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-400"></i>
+                        </div>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            required
+                            class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                            placeholder="Confirm your password"
+                        >
+                    </div>
+                    <div id="confirmPasswordError" class="text-red-500 text-sm mt-1 hidden"></div>
+                </div>
+
+                <!-- Plan Selection (if not pre-selected) -->
+                <div id="planSelection" class="hidden">
+                    <label class="block text-sm font-medium text-gray-700 mb-4">
+                        Choose Your Plan *
+                    </label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div
+class="plan-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary transition-colors"
+data-plan="quick"
+data-price="19"
+data-days="7"
+>
+                            <div class="text-center">
+                                <h4 class="font-semibold text-gray-900">Quick Start</h4>
+                                <div class="text-2xl font-bold text-primary mt-2">$19</div>
+                                <div class="text-gray-600">7 days</div>
+                            </div>
+                        </div>
+                        <div
+class="plan-option border-2 border-accent rounded-lg p-4 cursor-pointer bg-accent bg-opacity-5"
+data-plan="standard"
+data-price="29"
+data-days="30"
+>
+                            <div class="text-center">
+                                <div class="text-xs bg-accent text-white px-2 py-1 rounded-full mb-2">Popular</div>
+                                <h4 class="font-semibold text-gray-900">Standard</h4>
+                                <div class="text-2xl font-bold text-accent mt-2">$29</div>
+                                <div class="text-gray-600">30 days</div>
+                            </div>
+                        </div>
+                        <div
+class="plan-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary transition-colors"
+data-plan="premium"
+data-price="99"
+data-days="180"
+>
+                            <div class="text-center">
+                                <h4 class="font-semibold text-gray-900">Premium</h4>
+                                <div class="text-2xl font-bold text-primary mt-2">$99</div>
+                                <div class="text-gray-600">180 days</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="planError" class="text-red-500 text-sm mt-2 hidden"></div>
+                </div>
+
+                <!-- Terms and Privacy -->
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <input 
+                            id="terms" 
+                            name="terms" 
+                            type="checkbox" 
+                            required
+                            class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1"
+                        >
+                        <label for="terms" class="ml-3 text-sm text-gray-700">
+                            I agree to the <a href="#" class="text-primary hover:text-secondary">Terms of Service</a> and <a href="#" class="text-primary hover:text-secondary">Privacy Policy</a> *
+                        </label>
+                    </div>
+                    <div id="termsError" class="text-red-500 text-sm hidden"></div>
+
+                    <div class="flex items-start">
+                        <input 
+                            id="newsletter" 
+                            name="newsletter" 
+                            type="checkbox" 
+                            class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1"
+                        >
+                        <label for="newsletter" class="ml-3 text-sm text-gray-700">
+                            I would like to receive learning tips and updates via email
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    id="registerBtn"
+                    class="w-full bg-primary hover:bg-secondary text-white py-3 px-4 rounded-lg font-semibold transition-colors focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                >
+                    <span id="registerBtnText">Create Account & Continue to Payment</span>
+                    <i id="registerSpinner" class="fas fa-spinner fa-spin ml-2 hidden"></i>
+                </button>
+
+                <!-- Error Message -->
+                <div id="registerError" class="text-red-500 text-sm text-center hidden"></div>
+            </form>
+
+            <!-- Divider -->
+            <div class="mt-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">Already have an account?</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Link -->
+            <div class="mt-6 text-center">
+                <a href="./login.html" class="text-primary hover:text-secondary font-semibold transition-colors">
+                    Sign in to your account
+                </a>
+            </div>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="text-center mt-6">
+            <a href="../index.html" class="text-gray-600 hover:text-gray-800 transition-colors">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            if (AuthManager.isLoggedIn()) {
+                window.location.href = '../dashboard/index.html';
+                return;
+            }
+
+            const registerForm = document.getElementById('registerForm');
+            const togglePasswordBtn = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const registerBtn = document.getElementById('registerBtn');
+            const registerBtnText = document.getElementById('registerBtnText');
+            const registerSpinner = document.getElementById('registerSpinner');
+
+            let selectedPlan = null;
+
+            // Check for pre-selected plan from landing page
+            const preSelectedPlan = localStorage.getItem('selectedPlan');
+            if (preSelectedPlan) {
+                selectedPlan = JSON.parse(preSelectedPlan);
+                displaySelectedPlan(selectedPlan);
+                localStorage.removeItem('selectedPlan'); // Clean up
+            } else {
+                document.getElementById('planSelection').classList.remove('hidden');
+            }
+
+            // Display selected plan
+            function displaySelectedPlan(plan) {
+                const display = document.getElementById('selectedPlanDisplay');
+                const details = document.getElementById('planDetails');
+                
+                details.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="font-semibold capitalize">${plan.type} Plan</span> - 
+                            <span class="text-lg font-bold">$${plan.price}</span> for ${plan.days} days
+                        </div>
+                        <button type="button" onclick="changePlan()" class="text-blue-600 hover:text-blue-800 text-sm">
+                            Change Plan
+                        </button>
+                    </div>
+                `;
+                display.classList.remove('hidden');
+            }
+
+            // Change plan function
+            window.changePlan = function() {
+                selectedPlan = null;
+                document.getElementById('selectedPlanDisplay').classList.add('hidden');
+                document.getElementById('planSelection').classList.remove('hidden');
+            };
+
+            // Plan selection handling
+            document.querySelectorAll('.plan-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove previous selection
+                    document.querySelectorAll('.plan-option').forEach(opt => {
+                        opt.classList.remove('border-primary', 'bg-primary', 'bg-opacity-10');
+                        opt.classList.add('border-gray-200');
+                    });
+
+                    // Add selection to clicked option
+                    this.classList.remove('border-gray-200');
+                    this.classList.add('border-primary', 'bg-primary', 'bg-opacity-10');
+
+                    // Store selected plan
+                    selectedPlan = {
+                        type: this.dataset.plan,
+                        price: parseInt(this.dataset.price),
+                        days: parseInt(this.dataset.days)
+                    };
+
+                    clearFieldError('plan');
+                });
+            });
+
+            // Toggle password visibility
+            togglePasswordBtn.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-eye');
+                icon.classList.toggle('fa-eye-slash');
+            });
+
+            // Password strength checker
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                const strength = calculatePasswordStrength(password);
+                updatePasswordStrength(strength);
+            });
+
+            function calculatePasswordStrength(password) {
+                let score = 0;
+                if (password.length >= 6) score++;
+                if (password.length >= 10) score++;
+                if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+                if (/\d/.test(password)) score++;
+                if (/[^a-zA-Z\d]/.test(password)) score++;
+                return Math.min(score, 4);
+            }
+
+            function updatePasswordStrength(strength) {
+                const indicators = ['strength1', 'strength2', 'strength3', 'strength4'];
+                const colors = ['bg-red-500', 'bg-yellow-500', 'bg-blue-500', 'bg-green-500'];
+                const texts = ['Very Weak', 'Weak', 'Good', 'Strong'];
+
+                indicators.forEach((id, index) => {
+                    const element = document.getElementById(id);
+                    element.className = `h-2 w-1/4 rounded ${index < strength ? colors[Math.min(strength - 1, 3)] : 'bg-gray-200'}`;
+                });
+
+                const strengthText = document.getElementById('strengthText');
+                if (strength === 0) {
+                    strengthText.textContent = 'Enter a password';
+                    strengthText.className = 'text-sm text-gray-500 mt-1';
+                } else {
+                    strengthText.textContent = texts[strength - 1];
+                    strengthText.className = `text-sm mt-1 ${strength <= 1 ? 'text-red-500' : strength <= 2 ? 'text-yellow-500' : strength <= 3 ? 'text-blue-500' : 'text-green-500'}`;
+                }
+            }
+
+            // Form validation functions
+            function validateEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            function showFieldError(fieldId, message) {
+                const errorElement = document.getElementById(fieldId + 'Error');
+                const inputElement = document.getElementById(fieldId);
+                
+                if (errorElement) {
+                    errorElement.textContent = message;
+                    errorElement.classList.remove('hidden');
+                }
+                
+                if (inputElement) {
+                    inputElement.classList.add('border-red-500');
+                }
+            }
+
+            function clearFieldError(fieldId) {
+                const errorElement = document.getElementById(fieldId + 'Error');
+                const inputElement = document.getElementById(fieldId);
+                
+                if (errorElement) {
+                    errorElement.classList.add('hidden');
+                }
+                
+                if (inputElement) {
+                    inputElement.classList.remove('border-red-500');
+                }
+            }
+
+            function showRegisterError(message) {
+                const errorElement = document.getElementById('registerError');
+                errorElement.textContent = message;
+                errorElement.classList.remove('hidden');
+            }
+
+            function clearRegisterError() {
+                document.getElementById('registerError').classList.add('hidden');
+            }
+
+            // Clear errors on input
+            ['firstName', 'lastName', 'email', 'password', 'confirmPassword'].forEach(fieldId => {
+                const element = document.getElementById(fieldId);
+                if (element) {
+                    element.addEventListener('input', () => clearFieldError(fieldId));
+                }
+            });
+
+            document.getElementById('terms').addEventListener('change', () => clearFieldError('terms'));
+
+            // Form submission
+            registerForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Clear previous errors
+                ['firstName', 'lastName', 'email', 'password', 'confirmPassword', 'terms', 'plan'].forEach(clearFieldError);
+                clearRegisterError();
+
+                const formData = new FormData(this);
+                const firstName = formData.get('firstName').trim();
+                const lastName = formData.get('lastName').trim();
+                const email = formData.get('email').trim();
+                const password = formData.get('password');
+                const confirmPassword = formData.get('confirmPassword');
+                const terms = formData.get('terms');
+
+                let hasErrors = false;
+
+                // Validate required fields
+                if (!firstName) {
+                    showFieldError('firstName', 'First name is required');
+                    hasErrors = true;
+                }
+
+                if (!lastName) {
+                    showFieldError('lastName', 'Last name is required');
+                    hasErrors = true;
+                }
+
+                if (!email) {
+                    showFieldError('email', 'Email is required');
+                    hasErrors = true;
+                } else if (!validateEmail(email)) {
+                    showFieldError('email', 'Please enter a valid email address');
+                    hasErrors = true;
+                }
+
+                if (!password) {
+                    showFieldError('password', 'Password is required');
+                    hasErrors = true;
+                } else if (password.length < 6) {
+                    showFieldError('password', 'Password must be at least 6 characters');
+                    hasErrors = true;
+                }
+
+                if (!confirmPassword) {
+                    showFieldError('confirmPassword', 'Please confirm your password');
+                    hasErrors = true;
+                } else if (password !== confirmPassword) {
+                    showFieldError('confirmPassword', 'Passwords do not match');
+                    hasErrors = true;
+                }
+
+                if (!selectedPlan) {
+                    showFieldError('plan', 'Please select a subscription plan');
+                    hasErrors = true;
+                }
+
+                if (!terms) {
+                    showFieldError('terms', 'You must agree to the terms and conditions');
+                    hasErrors = true;
+                }
+
+                if (hasErrors) {
+                    return;
+                }
+
+                // Show loading state
+                registerBtn.disabled = true;
+                registerBtnText.textContent = 'Creating Account...';
+                registerSpinner.classList.remove('hidden');
+
+                try {
+                    // Register user
+                    const registerResult = AuthManager.register({
+                        firstName,
+                        lastName,
+                        email,
+                        password,
+                        subscription: selectedPlan
+                    });
+
+                    if (registerResult.success) {
+                        // Auto-login the user
+                        const loginResult = AuthManager.login(email, password, true);
+                        
+                        if (loginResult.success) {
+                            // Redirect to payment page
+                            localStorage.setItem('pendingSubscription', JSON.stringify(selectedPlan));
+                            window.location.href = './payment.html';
+                        } else {
+                            showRegisterError('Account created but login failed. Please try logging in manually.');
+                        }
+                    } else {
+                        showRegisterError(registerResult.message);
+                    }
+                } catch (error) {
+                    showRegisterError('An unexpected error occurred. Please try again.');
+                } finally {
+                    // Reset button state
+                    registerBtn.disabled = false;
+                    registerBtnText.textContent = 'Create Account & Continue to Payment';
+                    registerSpinner.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

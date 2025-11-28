@@ -1,0 +1,218 @@
+{
+  "level": "A2",
+  "name": "Elementary A2",
+  "description": "Basic user level - waystage",
+  "vocabulary_count": 500,
+  "exercises": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "word": "g",
+      "question": "What does 'g' mean?",
+      "options": [
+        "Definition A for g",
+        "Definition B for g",
+        "Definition C for g",
+        "Definition D for g"
+      ],
+      "correct_answer": 0,
+      "explanation": "'g' is a common English word at A2 level."
+    },
+    {
+      "id": 2,
+      "type": "multiple_choice",
+      "word": "county",
+      "question": "What does 'county' mean?",
+      "options": [
+        "Definition A for county",
+        "Definition B for county",
+        "Definition C for county",
+        "Definition D for county"
+      ],
+      "correct_answer": 0,
+      "explanation": "'county' is a common English word at A2 level."
+    },
+    {
+      "id": 3,
+      "type": "multiple_choice",
+      "word": "american",
+      "question": "What does 'american' mean?",
+      "options": [
+        "Definition A for american",
+        "Definition B for american",
+        "Definition C for american",
+        "Definition D for american"
+      ],
+      "correct_answer": 0,
+      "explanation": "'american' is a common English word at A2 level."
+    },
+    {
+      "id": 4,
+      "type": "multiple_choice",
+      "word": "photo",
+      "question": "What does 'photo' mean?",
+      "options": [
+        "Definition A for photo",
+        "Definition B for photo",
+        "Definition C for photo",
+        "Definition D for photo"
+      ],
+      "correct_answer": 0,
+      "explanation": "'photo' is a common English word at A2 level."
+    },
+    {
+      "id": 5,
+      "type": "multiple_choice",
+      "word": "game",
+      "question": "What does 'game' mean?",
+      "options": [
+        "Definition A for game",
+        "Definition B for game",
+        "Definition C for game",
+        "Definition D for game"
+      ],
+      "correct_answer": 0,
+      "explanation": "'game' is a common English word at A2 level."
+    },
+    {
+      "id": 6,
+      "type": "multiple_choice",
+      "word": "members",
+      "question": "What does 'members' mean?",
+      "options": [
+        "Definition A for members",
+        "Definition B for members",
+        "Definition C for members",
+        "Definition D for members"
+      ],
+      "correct_answer": 0,
+      "explanation": "'members' is a common English word at A2 level."
+    },
+    {
+      "id": 7,
+      "type": "multiple_choice",
+      "word": "power",
+      "question": "What does 'power' mean?",
+      "options": [
+        "Definition A for power",
+        "Definition B for power",
+        "Definition C for power",
+        "Definition D for power"
+      ],
+      "correct_answer": 0,
+      "explanation": "'power' is a common English word at A2 level."
+    },
+    {
+      "id": 8,
+      "type": "multiple_choice",
+      "word": "while",
+      "question": "What does 'while' mean?",
+      "options": [
+        "Definition A for while",
+        "Definition B for while",
+        "Definition C for while",
+        "Definition D for while"
+      ],
+      "correct_answer": 0,
+      "explanation": "'while' is a common English word at A2 level."
+    },
+    {
+      "id": 9,
+      "type": "multiple_choice",
+      "word": "care",
+      "question": "What does 'care' mean?",
+      "options": [
+        "Definition A for care",
+        "Definition B for care",
+        "Definition C for care",
+        "Definition D for care"
+      ],
+      "correct_answer": 0,
+      "explanation": "'care' is a common English word at A2 level."
+    },
+    {
+      "id": 10,
+      "type": "multiple_choice",
+      "word": "network",
+      "question": "What does 'network' mean?",
+      "options": [
+        "Definition A for network",
+        "Definition B for network",
+        "Definition C for network",
+        "Definition D for network"
+      ],
+      "correct_answer": 0,
+      "explanation": "'network' is a common English word at A2 level."
+    },
+    {
+      "id": 11,
+      "type": "multiple_choice",
+      "word": "down",
+      "question": "What does 'down' mean?",
+      "options": [
+        "Definition A for down",
+        "Definition B for down",
+        "Definition C for down",
+        "Definition D for down"
+      ],
+      "correct_answer": 0,
+      "explanation": "'down' is a common English word at A2 level."
+    },
+    {
+      "id": 12,
+      "type": "multiple_choice",
+      "word": "computer",
+      "question": "What does 'computer' mean?",
+      "options": [
+        "Definition A for computer",
+        "Definition B for computer",
+        "Definition C for computer",
+        "Definition D for computer"
+      ],
+      "correct_answer": 0,
+      "explanation": "'computer' is a common English word at A2 level."
+    },
+    {
+      "id": 13,
+      "type": "multiple_choice",
+      "word": "systems",
+      "question": "What does 'systems' mean?",
+      "options": [
+        "Definition A for systems",
+        "Definition B for systems",
+        "Definition C for systems",
+        "Definition D for systems"
+      ],
+      "correct_answer": 0,
+      "explanation": "'systems' is a common English word at A2 level."
+    },
+    {
+      "id": 14,
+      "type": "multiple_choice",
+      "word": "three",
+      "question": "What does 'three' mean?",
+      "options": [
+        "Definition A for three",
+        "Definition B for three",
+        "Definition C for three",
+        "Definition D for three"
+      ],
+      "correct_answer": 0,
+      "explanation": "'three' is a common English word at A2 level."
+    },
+    {
+      "id": 15,
+      "type": "multiple_choice",
+      "word": "total",
+      "question": "What does 'total' mean?",
+      "options": [
+        "Definition A for total",
+        "Definition B for total",
+        "Definition C for total",
+        "Definition D for total"
+      ],
+      "correct_answer": 0,
+      "explanation": "'total' is a common English word at A2 level."
+    }
+  ]
+}

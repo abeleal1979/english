@@ -1,0 +1,57 @@
+{
+  "level": "B1",
+  "name": "Intermediate B1",
+  "description": "Independent user level - threshold",
+  "focus_areas": [
+    "complex tenses",
+    "conditional sentences",
+    "passive voice"
+  ],
+  "exercises": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "grammar_point": "complex tenses",
+      "question": "Choose the correct complex tenses form:",
+      "sentence": "Example sentence testing complex tenses",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests complex tenses usage at B1 level."
+    },
+    {
+      "id": 2,
+      "type": "multiple_choice",
+      "grammar_point": "conditional sentences",
+      "question": "Choose the correct conditional sentences form:",
+      "sentence": "Example sentence testing conditional sentences",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests conditional sentences usage at B1 level."
+    },
+    {
+      "id": 3,
+      "type": "multiple_choice",
+      "grammar_point": "passive voice",
+      "question": "Choose the correct passive voice form:",
+      "sentence": "Example sentence testing passive voice",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests passive voice usage at B1 level."
+    }
+  ]
+}

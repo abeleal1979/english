@@ -1,0 +1,69 @@
+{
+  "level": "B2",
+  "name": "Upper-Intermediate B2",
+  "description": "Independent user level - vantage",
+  "passages": [
+    {
+      "id": 1,
+      "title": "B2 Reading Passage 1",
+      "passage": "This is a B2 level reading passage using common vocabulary. It includes words like: poker, status, browse, issue, range, building, seller, court, february, always. The passage tests comprehension skills appropriate for this level.",
+      "questions": [
+        {
+          "id": 1,
+          "type": "multiple_choice",
+          "question": "What is the main idea of this passage?",
+          "options": [
+            "Option A",
+            "Option B",
+            "Option C",
+            "Option D"
+          ],
+          "correct_answer": 0
+        },
+        {
+          "id": 2,
+          "type": "multiple_choice",
+          "question": "According to the passage, which statement is true?",
+          "options": [
+            "Option A",
+            "Option B",
+            "Option C",
+            "Option D"
+          ],
+          "correct_answer": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "B2 Reading Passage 2",
+      "passage": "This is a B2 level reading passage using common vocabulary. It includes words like: poker, status, browse, issue, range, building, seller, court, february, always. The passage tests comprehension skills appropriate for this level.",
+      "questions": [
+        {
+          "id": 1,
+          "type": "multiple_choice",
+          "question": "What is the main idea of this passage?",
+          "options": [
+            "Option A",
+            "Option B",
+            "Option C",
+            "Option D"
+          ],
+          "correct_answer": 0
+        },
+        {
+          "id": 2,
+          "type": "multiple_choice",
+          "question": "According to the passage, which statement is true?",
+          "options": [
+            "Option A",
+            "Option B",
+            "Option C",
+            "Option D"
+          ],
+          "correct_answer": 1
+        }
+      ]
+    }
+  ]
+}

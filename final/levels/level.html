@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Practice - English Test Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="../index.html" class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary">English Test Prep</h1>
+                    </a>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="../dashboard/index.html" class="text-gray-500 hover:text-gray-700 px-1 pt-1 pb-4 text-sm font-medium transition-colors">Dashboard</a>
+                        <a href="./index.html" class="text-primary border-b-2 border-primary px-1 pt-1 pb-4 text-sm font-medium">Levels</a>
+                        <a href="#" class="text-gray-500 hover:text-gray-700 px-1 pt-1 pb-4 text-sm font-medium transition-colors">Progress</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:block">
+                        <span id="userGreeting" class="text-gray-700 text-sm"></span>
+                    </div>
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center text-gray-700 hover:text-gray-900 focus:outline-none">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                <span id="userInitials"></span>
+                            </div>
+                            <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                        </button>
+                        <div id="userMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden">
+                            <a href="../dashboard/index.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Dashboard</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile Settings</a>
+                            <div class="border-t border-gray-100"></div>
+                            <button id="logoutBtn" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sign Out</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Level Header -->
+        <div id="levelHeader" class="mb-8">
+            <!-- Level info will be populated here -->
+        </div>
+
+        <!-- Skill Selection -->
+        <div id="skillSelection" class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Choose a Skill to Practice</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Vocabulary -->
+                <div class="skill-card bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow cursor-pointer" data-skill="vocabulary">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-500 bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-book text-green-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Vocabulary</h3>
+                        <p class="text-gray-600 text-sm mb-4">Learn and practice new words and their meanings</p>
+                        <div class="flex justify-between text-sm text-gray-600 mb-4">
+                            <span>Exercises:</span>
+                            <span id="vocab-count">0</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                            <div
+class="bg-green-500 h-2 rounded-full transition-all duration-300"
+style="width: 0%"
+id="vocab-progress"
+></div>
+                        </div>
+                        <button class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg font-semibold transition-colors">
+                            Start Practice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grammar -->
+                <div class="skill-card bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow cursor-pointer" data-skill="grammar">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-500 bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-language text-blue-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Grammar</h3>
+                        <p class="text-gray-600 text-sm mb-4">Master grammar rules and sentence structures</p>
+                        <div class="flex justify-between text-sm text-gray-600 mb-4">
+                            <span>Exercises:</span>
+                            <span id="grammar-count">0</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                            <div
+class="bg-blue-500 h-2 rounded-full transition-all duration-300"
+style="width: 0%"
+id="grammar-progress"
+></div>
+                        </div>
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg font-semibold transition-colors">
+                            Start Practice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reading -->
+                <div class="skill-card bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow cursor-pointer" data-skill="reading">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-500 bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-book-open text-purple-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Reading</h3>
+                        <p class="text-gray-600 text-sm mb-4">Improve comprehension and reading skills</p>
+                        <div class="flex justify-between text-sm text-gray-600 mb-4">
+                            <span>Exercises:</span>
+                            <span id="reading-count">0</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                            <div
+class="bg-purple-500 h-2 rounded-full transition-all duration-300"
+style="width: 0%"
+id="reading-progress"
+></div>
+                        </div>
+                        <button class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-lg font-semibold transition-colors">
+                            Start Practice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Writing -->
+                <div class="skill-card bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow cursor-pointer" data-skill="writing">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-orange-500 bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-pen text-orange-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Writing</h3>
+                        <p class="text-gray-600 text-sm mb-4">Practice writing skills and composition</p>
+                        <div class="flex justify-between text-sm text-gray-600 mb-4">
+                            <span>Exercises:</span>
+                            <span id="writing-count">0</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                            <div
+class="bg-orange-500 h-2 rounded-full transition-all duration-300"
+style="width: 0%"
+id="writing-progress"
+></div>
+                        </div>
+                        <button class="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 px-4 rounded-lg font-semibold transition-colors">
+                            Start Practice
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exercise Interface (Hidden by default) -->
+        <div id="exerciseInterface" class="hidden">
+            <!-- Exercise Header -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <button id="backToSkills" class="text-gray-600 hover:text-gray-800 mr-4">
+                            <i class="fas fa-arrow-left text-xl"></i>
+                        </button>
+                        <div>
+                            <h2 id="exerciseTitle" class="text-xl font-bold text-gray-900"></h2>
+                            <p id="exerciseSubtitle" class="text-gray-600"></p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div id="exerciseProgress" class="text-sm text-gray-600 mb-1"></div>
+                        <div class="w-32 bg-gray-200 rounded-full h-2">
+                            <div
+id="exerciseProgressBar"
+class="bg-primary h-2 rounded-full transition-all duration-300"
+style="width: 0%"
+></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timer and Score -->
+                <div class="flex items-center justify-between text-sm text-gray-600">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span id="timer">00:00</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-star mr-2"></i>
+                            <span id="currentScore">0/0</span>
+                        </div>
+                    </div>
+                    <button id="pauseBtn" class="text-primary hover:text-secondary">
+                        <i class="fas fa-pause mr-1"></i>Pause
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exercise Content -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div id="exerciseContent">
+                    <!-- Exercise content will be populated here -->
+                </div>
+
+                <!-- Answer Options -->
+                <div id="answerOptions" class="mt-6">
+                    <!-- Answer options will be populated here -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex justify-between items-center mt-8">
+                    <button id="hintBtn" class="text-primary hover:text-secondary font-semibold">
+                        <i class="fas fa-lightbulb mr-2"></i>Show Hint
+                    </button>
+                    <div class="space-x-4">
+                        <button id="skipBtn" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+                            Skip
+                        </button>
+                        <button
+id="submitBtn"
+class="bg-primary hover:bg-secondary text-white px-6 py-2 rounded-lg font-semibold transition-colors"
+disabled
+>
+                            Submit Answer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback -->
+                <div id="feedback" class="mt-6 hidden">
+                    <!-- Feedback will be shown here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Interface (Hidden by default) -->
+        <div id="resultsInterface" class="hidden">
+            <!-- Results content will be populated here -->
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/test-engine.js"></script>
+    <script>
+        let currentLevel = null;
+        let currentSkill = null;
+        let timerInterval = null;
+        let startTime = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication and subscription
+            if (!AuthManager.requireSubscription()) {
+                return;
+            }
+
+            // Get level from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            currentLevel = urlParams.get('level');
+            
+            if (!currentLevel) {
+                window.location.href = './index.html';
+                return;
+            }
+
+            const user = AuthManager.getCurrentUser();
+            initializePage(user);
+            setupEventListeners();
+        });
+
+        function initializePage(user) {
+            // Set user info
+            const initials = (user.firstName.charAt(0) + user.lastName.charAt(0)).toUpperCase();
+            document.getElementById('userInitials').textContent = initials;
+            document.getElementById('userGreeting').textContent = `Welcome, ${user.firstName}!`;
+
+            // Display level header
+            displayLevelHeader();
+            
+            // Load content counts and progress
+            loadSkillData();
+        }
+
+        function displayLevelHeader() {
+            const levelInfo = TestEngine.getLevelInfo(currentLevel);
+            const headerElement = document.getElementById('levelHeader');
+            
+            headerElement.innerHTML = `
+                <div class="bg-gradient-to-r from-${levelInfo.color}-500 to-${levelInfo.color}-600 rounded-xl p-8 text-white">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-6">
+                                <i class="${levelInfo.icon} text-3xl"></i>
+                            </div>
+                            <div>
+                                <h1 class="text-4xl font-bold mb-2">${currentLevel} - ${levelInfo.name}</h1>
+                                <p class="text-xl text-${levelInfo.color}-100">${levelInfo.description}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-${levelInfo.color}-100 mb-2">Overall Progress</p>
+                            <div class="text-2xl font-bold" id="levelOverallProgress">0%</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadSkillData() {
+            const user = AuthManager.getCurrentUser();
+            const levelProgress = user.progress.levelProgress[currentLevel];
+            
+            // Load content counts
+            const contentCounts = await TestEngine.getContentCounts();
+            const levelCounts = contentCounts[currentLevel] || {};
+
+            // Update skill cards
+            const skills = ['vocabulary', 'grammar', 'reading', 'writing'];
+            skills.forEach(skill => {
+                const countElement = document.getElementById(`${skill === 'vocabulary' ? 'vocab' : skill}-count`);
+                const progressElement = document.getElementById(`${skill === 'vocabulary' ? 'vocab' : skill}-progress`);
+                
+                if (countElement) {
+                    countElement.textContent = levelCounts[skill] || 0;
+                }
+                
+                if (progressElement) {
+                    const progress = levelProgress[skill] || 0;
+                    progressElement.style.width = `${progress}%`;
+                }
+            });
+
+            // Update overall progress
+            const overallProgress = (levelProgress.vocabulary + levelProgress.grammar + levelProgress.reading + levelProgress.writing) / 4;
+            document.getElementById('levelOverallProgress').textContent = `${Math.round(overallProgress)}%`;
+        }
+
+        function setupEventListeners() {
+            // User menu toggle
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userMenu = document.getElementById('userMenu');
+            
+            userMenuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userMenu.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', function() {
+                userMenu.classList.add('hidden');
+            });
+
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                AuthManager.logout();
+                window.location.href = '../index.html';
+            });
+
+            // Skill card clicks
+            document.querySelectorAll('.skill-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const skill = this.dataset.skill;
+                    startSkillPractice(skill);
+                });
+            });
+
+            // Exercise interface buttons
+            document.getElementById('backToSkills').addEventListener('click', backToSkillSelection);
+            document.getElementById('submitBtn').addEventListener('click', submitAnswer);
+            document.getElementById('skipBtn').addEventListener('click', skipExercise);
+            document.getElementById('hintBtn').addEventListener('click', showHint);
+            document.getElementById('pauseBtn').addEventListener('click', togglePause);
+        }
+
+        async function startSkillPractice(skill) {
+            currentSkill = skill;
+            
+            try {
+                // Start new session
+                TestEngine.startSession(currentLevel, skill, 10);
+                
+                // Load exercises
+                await TestEngine.loadSessionExercises();
+                
+                // Show exercise interface
+                document.getElementById('skillSelection').classList.add('hidden');
+                document.getElementById('exerciseInterface').classList.remove('hidden');
+                
+                // Update exercise title
+                const skillNames = {
+                    vocabulary: 'Vocabulary Practice',
+                    grammar: 'Grammar Practice', 
+                    reading: 'Reading Comprehension',
+                    writing: 'Writing Practice'
+                };
+                
+                document.getElementById('exerciseTitle').textContent = skillNames[skill];
+                document.getElementById('exerciseSubtitle').textContent = `${currentLevel} Level`;
+                
+                // Start timer
+                startTimer();
+                
+                // Load first exercise
+                loadCurrentExercise();
+                
+            } catch (error) {
+                console.error('Error starting skill practice:', error);
+                alert('Unable to load exercises for this skill. Please try again.');
+            }
+        }
+
+        function loadCurrentExercise() {
+            const exerciseData = TestEngine.getCurrentExercise();
+            
+            if (!exerciseData) {
+                // Session complete
+                showResults();
+                return;
+            }
+
+            const { exercise, index, total } = exerciseData;
+            
+            // Update progress
+            document.getElementById('exerciseProgress').textContent = `Question ${index} of ${total}`;
+            document.getElementById('exerciseProgressBar').style.width = `${(index / total) * 100}%`;
+            
+            // Update score
+            const session = TestEngine.currentSession;
+            document.getElementById('currentScore').textContent = `${session.score}/${session.answers.length}`;
+            
+            // Clear previous content
+            document.getElementById('exerciseContent').innerHTML = '';
+            document.getElementById('answerOptions').innerHTML = '';
+            document.getElementById('feedback').classList.add('hidden');
+            
+            // Load exercise based on type
+            switch (exercise.type) {
+                case 'multiple_choice':
+                    loadMultipleChoiceExercise(exercise);
+                    break;
+                case 'fill_blank':
+                    loadFillBlankExercise(exercise);
+                    break;
+                case 'true_false':
+                    loadTrueFalseExercise(exercise);
+                    break;
+                default:
+                    loadMultipleChoiceExercise(exercise);
+            }
+            
+            // Reset submit button
+            document.getElementById('submitBtn').disabled = true;
+        }
+
+        function loadMultipleChoiceExercise(exercise) {
+            // Exercise content
+            document.getElementById('exerciseContent').innerHTML = `
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">${exercise.question}</h3>
+                    ${exercise.word ? `<p class="text-gray-600 mb-4">Word: <strong>${exercise.word}</strong></p>` : ''}
+                </div>
+            `;
+            
+            // Answer options
+            const optionsHTML = exercise.options.map((option, index) => `
+                <label class="answer-option block p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-primary transition-colors mb-3">
+                    <input type="radio" name="answer" value="${index}" class="sr-only">
+                    <div class="flex items-center">
+                        <div class="option-indicator w-6 h-6 border-2 border-gray-300 rounded-full mr-4 flex items-center justify-center">
+                            <div class="w-3 h-3 bg-primary rounded-full hidden"></div>
+                        </div>
+                        <span class="text-gray-900">${option}</span>
+                    </div>
+                </label>
+            `).join('');
+            
+            document.getElementById('answerOptions').innerHTML = optionsHTML;
+            
+            // Add event listeners
+            document.querySelectorAll('input[name="answer"]').forEach(input => {
+                input.addEventListener('change', function() {
+                    // Update visual selection
+                    document.querySelectorAll('.answer-option').forEach(option => {
+                        option.classList.remove('border-primary', 'bg-primary', 'bg-opacity-5');
+                        option.classList.add('border-gray-200');
+                        option.querySelector('.option-indicator div').classList.add('hidden');
+                    });
+                    
+                    const selectedOption = this.closest('.answer-option');
+                    selectedOption.classList.remove('border-gray-200');
+                    selectedOption.classList.add('border-primary', 'bg-primary', 'bg-opacity-5');
+                    selectedOption.querySelector('.option-indicator div').classList.remove('hidden');
+                    
+                    // Enable submit button
+                    document.getElementById('submitBtn').disabled = false;
+                });
+            });
+        }
+
+        function loadFillBlankExercise(exercise) {
+            document.getElementById('exerciseContent').innerHTML = `
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">${exercise.question}</h3>
+                    ${exercise.context ? `<p class="text-gray-600 mb-4">${exercise.context}</p>` : ''}
+                </div>
+            `;
+            
+            document.getElementById('answerOptions').innerHTML = `
+                <div class="max-w-md">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Your Answer:</label>
+                    <input type="text" id="fillBlankAnswer" class="block w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="Type your answer here...">
+                </div>
+            `;
+            
+            document.getElementById('fillBlankAnswer').addEventListener('input', function() {
+                document.getElementById('submitBtn').disabled = this.value.trim() === '';
+            });
+        }
+
+        function loadTrueFalseExercise(exercise) {
+            document.getElementById('exerciseContent').innerHTML = `
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">${exercise.question}</h3>
+                    ${exercise.statement ? `<p class="text-gray-600 mb-4 p-4 bg-gray-50 rounded-lg">${exercise.statement}</p>` : ''}
+                </div>
+            `;
+            
+            document.getElementById('answerOptions').innerHTML = `
+                <div class="flex space-x-4">
+                    <label class="answer-option flex-1 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-primary transition-colors text-center">
+                        <input type="radio" name="answer" value="true" class="sr-only">
+                        <div class="text-green-600 text-2xl mb-2">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <span class="text-gray-900 font-semibold">True</span>
+                    </label>
+                    <label class="answer-option flex-1 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-primary transition-colors text-center">
+                        <input type="radio" name="answer" value="false" class="sr-only">
+                        <div class="text-red-600 text-2xl mb-2">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <span class="text-gray-900 font-semibold">False</span>
+                    </label>
+                </div>
+            `;
+            
+            document.querySelectorAll('input[name="answer"]').forEach(input => {
+                input.addEventListener('change', function() {
+                    document.querySelectorAll('.answer-option').forEach(option => {
+                        option.classList.remove('border-primary', 'bg-primary', 'bg-opacity-5');
+                        option.classList.add('border-gray-200');
+                    });
+                    
+                    const selectedOption = this.closest('.answer-option');
+                    selectedOption.classList.remove('border-gray-200');
+                    selectedOption.classList.add('border-primary', 'bg-primary', 'bg-opacity-5');
+                    
+                    document.getElementById('submitBtn').disabled = false;
+                });
+            });
+        }
+
+        function submitAnswer() {
+            let answer = null;
+            const exercise = TestEngine.getCurrentExercise().exercise;
+            
+            // Get answer based on exercise type
+            if (exercise.type === 'fill_blank') {
+                answer = document.getElementById('fillBlankAnswer').value.trim();
+            } else {
+                const selectedInput = document.querySelector('input[name="answer"]:checked');
+                if (selectedInput) {
+                    answer = selectedInput.value;
+                }
+            }
+            
+            if (answer === null || answer === '') {
+                return;
+            }
+            
+            // Submit answer
+            const result = TestEngine.submitAnswer(answer);
+            
+            // Show feedback
+            showFeedback(result);
+            
+            // Disable submit button and enable next
+            document.getElementById('submitBtn').disabled = true;
+            
+            // Auto-advance after 3 seconds
+            setTimeout(() => {
+                nextExercise();
+            }, 3000);
+        }
+
+        function showFeedback(result) {
+            const feedbackElement = document.getElementById('feedback');
+            const isCorrect = result.isCorrect;
+            
+            feedbackElement.innerHTML = `
+                <div class="p-4 rounded-lg ${isCorrect ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'}">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <i class="fas ${isCorrect ? 'fa-check-circle text-green-500' : 'fa-times-circle text-red-500'} text-xl"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="text-lg font-semibold ${isCorrect ? 'text-green-800' : 'text-red-800'} mb-2">
+                                ${isCorrect ? 'Correct!' : 'Incorrect'}
+                            </h4>
+                            ${!isCorrect ? `<p class="text-red-700 mb-2">The correct answer is: <strong>${result.correctAnswer}</strong></p>` : ''}
+                            <p class="${isCorrect ? 'text-green-700' : 'text-red-700'}">${result.explanation}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            feedbackElement.classList.remove('hidden');
+        }
+
+        function nextExercise() {
+            const hasNext = TestEngine.nextExercise();
+            
+            if (hasNext) {
+                loadCurrentExercise();
+            } else {
+                showResults();
+            }
+        }
+
+        function skipExercise() {
+            // Submit empty answer to record as incorrect
+            TestEngine.submitAnswer('');
+            nextExercise();
+        }
+
+        function showHint() {
+            const exercise = TestEngine.getCurrentExercise().exercise;
+            if (exercise.hint) {
+                alert(`Hint: ${exercise.hint}`);
+            } else {
+                alert('No hint available for this exercise.');
+            }
+        }
+
+        function togglePause() {
+            const pauseBtn = document.getElementById('pauseBtn');
+            const isPaused = pauseBtn.innerHTML.includes('Resume');
+            
+            if (isPaused) {
+                // Resume
+                startTimer();
+                pauseBtn.innerHTML = '<i class="fas fa-pause mr-1"></i>Pause';
+            } else {
+                // Pause
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                }
+                pauseBtn.innerHTML = '<i class="fas fa-play mr-1"></i>Resume';
+            }
+        }
+
+        function startTimer() {
+            startTime = Date.now();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            const elapsed = Date.now() - startTime;
+            const minutes = Math.floor(elapsed / 60000);
+            const seconds = Math.floor((elapsed % 60000) / 1000);
+            
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        async function showResults() {
+            // Clear timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            // Save results
+            await TestEngine.saveResults();
+            
+            // Get results
+            const results = TestEngine.getSessionResults();
+            
+            // Hide exercise interface
+            document.getElementById('exerciseInterface').classList.add('hidden');
+            
+            // Show results
+            document.getElementById('resultsInterface').innerHTML = `
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="w-20 h-20 ${results.percentage >= 70 ? 'bg-green-500' : results.percentage >= 50 ? 'bg-yellow-500' : 'bg-red-500'} rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas ${results.percentage >= 70 ? 'fa-trophy' : results.percentage >= 50 ? 'fa-medal' : 'fa-times'} text-white text-3xl"></i>
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Practice Complete!</h2>
+                    <p class="text-gray-600 mb-8">${currentLevel} ${currentSkill.charAt(0).toUpperCase() + currentSkill.slice(1)} Practice</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-2">${results.percentage}%</div>
+                            <div class="text-gray-600">Score</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-500 mb-2">${results.correctAnswers}</div>
+                            <div class="text-gray-600">Correct</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-500 mb-2">${results.incorrectAnswers}</div>
+                            <div class="text-gray-600">Incorrect</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-500 mb-2">${results.timeSpent}m</div>
+                            <div class="text-gray-600">Time</div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <button onclick="startSkillPractice('${currentSkill}')" class="bg-primary hover:bg-secondary text-white px-8 py-3 rounded-lg font-semibold transition-colors mr-4">
+                            Practice Again
+                        </button>
+                        <button onclick="backToSkillSelection()" class="bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors mr-4">
+                            Choose Different Skill
+                        </button>
+                        <button onclick="window.location.href='../dashboard/index.html'" class="bg-accent hover:bg-yellow-500 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                            Back to Dashboard
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('resultsInterface').classList.remove('hidden');
+            
+            // Clear session
+            TestEngine.clearSession();
+        }
+
+        function backToSkillSelection() {
+            // Clear timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            // Clear session
+            TestEngine.clearSession();
+            
+            // Show skill selection
+            document.getElementById('exerciseInterface').classList.add('hidden');
+            document.getElementById('resultsInterface').classList.add('hidden');
+            document.getElementById('skillSelection').classList.remove('hidden');
+            
+            // Reload skill data to update progress
+            loadSkillData();
+        }
+    </script>
+</body>
+</html>

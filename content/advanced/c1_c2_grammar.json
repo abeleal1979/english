@@ -1,0 +1,57 @@
+{
+  "level": "C1-C2",
+  "name": "Advanced C1-C2",
+  "description": "Proficient user level - effective operational proficiency to mastery",
+  "focus_areas": [
+    "sophisticated grammar",
+    "nuanced expressions",
+    "stylistic variations"
+  ],
+  "exercises": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "grammar_point": "sophisticated grammar",
+      "question": "Choose the correct sophisticated grammar form:",
+      "sentence": "Example sentence testing sophisticated grammar",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests sophisticated grammar usage at C1-C2 level."
+    },
+    {
+      "id": 2,
+      "type": "multiple_choice",
+      "grammar_point": "nuanced expressions",
+      "question": "Choose the correct nuanced expressions form:",
+      "sentence": "Example sentence testing nuanced expressions",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests nuanced expressions usage at C1-C2 level."
+    },
+    {
+      "id": 3,
+      "type": "multiple_choice",
+      "grammar_point": "stylistic variations",
+      "question": "Choose the correct stylistic variations form:",
+      "sentence": "Example sentence testing stylistic variations",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests stylistic variations usage at C1-C2 level."
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "level": "C1-C2",
+  "name": "Advanced C1-C2",
+  "description": "Proficient user level - effective operational proficiency to mastery",
+  "vocabulary_count": 1700,
+  "exercises": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "word": "husband",
+      "question": "What does 'husband' mean?",
+      "options": [
+        "Definition A for husband",
+        "Definition B for husband",
+        "Definition C for husband",
+        "Definition D for husband"
+      ],
+      "correct_answer": 0,
+      "explanation": "'husband' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 2,
+      "type": "multiple_choice",
+      "word": "disabled",
+      "question": "What does 'disabled' mean?",
+      "options": [
+        "Definition A for disabled",
+        "Definition B for disabled",
+        "Definition C for disabled",
+        "Definition D for disabled"
+      ],
+      "correct_answer": 0,
+      "explanation": "'disabled' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 3,
+      "type": "multiple_choice",
+      "word": "authorized",
+      "question": "What does 'authorized' mean?",
+      "options": [
+        "Definition A for authorized",
+        "Definition B for authorized",
+        "Definition C for authorized",
+        "Definition D for authorized"
+      ],
+      "correct_answer": 0,
+      "explanation": "'authorized' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 4,
+      "type": "multiple_choice",
+      "word": "crazy",
+      "question": "What does 'crazy' mean?",
+      "options": [
+        "Definition A for crazy",
+        "Definition B for crazy",
+        "Definition C for crazy",
+        "Definition D for crazy"
+      ],
+      "correct_answer": 0,
+      "explanation": "'crazy' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 5,
+      "type": "multiple_choice",
+      "word": "upcoming",
+      "question": "What does 'upcoming' mean?",
+      "options": [
+        "Definition A for upcoming",
+        "Definition B for upcoming",
+        "Definition C for upcoming",
+        "Definition D for upcoming"
+      ],
+      "correct_answer": 0,
+      "explanation": "'upcoming' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 6,
+      "type": "multiple_choice",
+      "word": "britain",
+      "question": "What does 'britain' mean?",
+      "options": [
+        "Definition A for britain",
+        "Definition B for britain",
+        "Definition C for britain",
+        "Definition D for britain"
+      ],
+      "correct_answer": 0,
+      "explanation": "'britain' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 7,
+      "type": "multiple_choice",
+      "word": "concert",
+      "question": "What does 'concert' mean?",
+      "options": [
+        "Definition A for concert",
+        "Definition B for concert",
+        "Definition C for concert",
+        "Definition D for concert"
+      ],
+      "correct_answer": 0,
+      "explanation": "'concert' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 8,
+      "type": "multiple_choice",
+      "word": "retirement",
+      "question": "What does 'retirement' mean?",
+      "options": [
+        "Definition A for retirement",
+        "Definition B for retirement",
+        "Definition C for retirement",
+        "Definition D for retirement"
+      ],
+      "correct_answer": 0,
+      "explanation": "'retirement' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 9,
+      "type": "multiple_choice",
+      "word": "scores",
+      "question": "What does 'scores' mean?",
+      "options": [
+        "Definition A for scores",
+        "Definition B for scores",
+        "Definition C for scores",
+        "Definition D for scores"
+      ],
+      "correct_answer": 0,
+      "explanation": "'scores' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 10,
+      "type": "multiple_choice",
+      "word": "financing",
+      "question": "What does 'financing' mean?",
+      "options": [
+        "Definition A for financing",
+        "Definition B for financing",
+        "Definition C for financing",
+        "Definition D for financing"
+      ],
+      "correct_answer": 0,
+      "explanation": "'financing' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 11,
+      "type": "multiple_choice",
+      "word": "efficiency",
+      "question": "What does 'efficiency' mean?",
+      "options": [
+        "Definition A for efficiency",
+        "Definition B for efficiency",
+        "Definition C for efficiency",
+        "Definition D for efficiency"
+      ],
+      "correct_answer": 0,
+      "explanation": "'efficiency' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 12,
+      "type": "multiple_choice",
+      "word": "sp",
+      "question": "What does 'sp' mean?",
+      "options": [
+        "Definition A for sp",
+        "Definition B for sp",
+        "Definition C for sp",
+        "Definition D for sp"
+      ],
+      "correct_answer": 0,
+      "explanation": "'sp' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 13,
+      "type": "multiple_choice",
+      "word": "comedy",
+      "question": "What does 'comedy' mean?",
+      "options": [
+        "Definition A for comedy",
+        "Definition B for comedy",
+        "Definition C for comedy",
+        "Definition D for comedy"
+      ],
+      "correct_answer": 0,
+      "explanation": "'comedy' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 14,
+      "type": "multiple_choice",
+      "word": "adopted",
+      "question": "What does 'adopted' mean?",
+      "options": [
+        "Definition A for adopted",
+        "Definition B for adopted",
+        "Definition C for adopted",
+        "Definition D for adopted"
+      ],
+      "correct_answer": 0,
+      "explanation": "'adopted' is a common English word at C1-C2 level."
+    },
+    {
+      "id": 15,
+      "type": "multiple_choice",
+      "word": "efficient",
+      "question": "What does 'efficient' mean?",
+      "options": [
+        "Definition A for efficient",
+        "Definition B for efficient",
+        "Definition C for efficient",
+        "Definition D for efficient"
+      ],
+      "correct_answer": 0,
+      "explanation": "'efficient' is a common English word at C1-C2 level."
+    }
+  ]
+}

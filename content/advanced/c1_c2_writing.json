@@ -1,0 +1,46 @@
+{
+  "level": "C1-C2",
+  "name": "Advanced C1-C2",
+  "description": "Proficient user level - effective operational proficiency to mastery",
+  "prompts": [
+    {
+      "id": 1,
+      "topic": "globalization",
+      "prompt": "Write about globalization. Produce clear, well-structured, detailed text on complex subjects with sophisticated argumentation.",
+      "word_count": 300,
+      "time_limit": "30 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    },
+    {
+      "id": 2,
+      "topic": "academic research",
+      "prompt": "Write about academic research. Produce clear, well-structured, detailed text on complex subjects with sophisticated argumentation.",
+      "word_count": 300,
+      "time_limit": "30 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    },
+    {
+      "id": 3,
+      "topic": "social issues",
+      "prompt": "Write about social issues. Produce clear, well-structured, detailed text on complex subjects with sophisticated argumentation.",
+      "word_count": 300,
+      "time_limit": "30 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    }
+  ]
+}

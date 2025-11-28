@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Preparation - English Test Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="../index.html" class="flex-shrink-0">
+                        <div class="text-2xl font-bold text-primary">English Test Prep</div>
+                    </a>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="../dashboard/index.html" class="text-gray-500 hover:text-gray-700 px-1 pt-1 pb-4 text-sm font-medium transition-colors">Dashboard</a>
+                        <a href="#" class="text-primary border-b-2 border-primary px-1 pt-1 pb-4 text-sm font-medium">Levels</a>
+                        <a href="#" class="text-gray-500 hover:text-gray-700 px-1 pt-1 pb-4 text-sm font-medium transition-colors">Progress</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:block">
+                        <span id="userGreeting" class="text-gray-700 text-sm"></span>
+                    </div>
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center text-gray-700 hover:text-gray-900 focus:outline-none">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                <span id="userInitials"></span>
+                            </div>
+                            <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                        </button>
+                        <div id="userMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden">
+                            <a href="../dashboard/index.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Dashboard</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile Settings</a>
+                            <div class="border-t border-gray-100"></div>
+                            <button id="logoutBtn" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sign Out</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Level Selection Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">Choose Your Level</h1>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                Select a proficiency level to start practicing. Each level contains vocabulary, grammar, reading, and writing exercises.
+            </p>
+        </div>
+
+        <!-- Current Level Indicator -->
+        <div id="currentLevelIndicator" class="mb-8">
+            <!-- Current level info will be populated here -->
+        </div>
+
+        <!-- Level Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+            <!-- A1 Level -->
+            <div class="level-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer" data-level="A1">
+                <div class="bg-gradient-to-br from-green-500 to-green-600 p-6 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold">A1</h3>
+                            <p class="text-green-100">Breakthrough</p>
+                        </div>
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-seedling text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Beginner Level</h4>
+                    <p class="text-gray-600 text-sm mb-4">Basic vocabulary, simple phrases, and everyday expressions.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-semibold" id="progress-text-A1">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div
+class="bg-green-500 h-2 rounded-full transition-all duration-300"
+style="width: 0%"
+id="progress-bar-A1"
+></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-600 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-book mr-1"></i>
+                            <span id="vocab-count-A1">0</span> Vocabulary
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-grammar mr-1"></i>
+                            <span id="grammar-count-A1">0</span> Grammar
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-book-open mr-1"></i>
+                            <span id="reading-count-A1">0</span> Reading
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-pen mr-1"></i>
+                            <span id="writing-count-A1">0</span> Writing
+                        </div>
+                    </div>
+                    <button class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg font-semibold transition-colors">
+                        Start Learning
+                    </button>
+                </div>
+            </div>
+
+            <!-- A2 Level -->
+            <div class="level-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer" data-level="A2">
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 p-6 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold">A2</h3>
+                            <p class="text-blue-100">Waystage</p>
+                        </div>
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-walking text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Elementary Level</h4>
+                    <p class="text-gray-600 text-sm mb-4">Family, work topics, routine tasks, and basic needs.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-semibold" id="progress-text-A2">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div
+class="bg-blue-500 h-2 rounded-full transition-all duration-300"
+style="width: 0%"
+id="progress-bar-A2"
+></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-600 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-book mr-1"></i>
+                            <span id="vocab-count-A2">0</span> Vocabulary
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-grammar mr-1"></i>
+                            <span id="grammar-count-A2">0</span> Grammar
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-book-open mr-1"></i>
+                            <span id="reading-count-A2">0</span> Reading
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-pen mr-1"></i>
+                            <span id="writing-count-A2">0</span> Writing
+                        </div>
+                    </div>
+                    <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg font-semibold transition-colors">
+                        Start Learning
+                    </button>
+                </div>
+            </div>
+
+            <!-- B1 Level -->
+            <div class="level-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer" data-level="B1">
+                <div class="bg-gradient-to-br from-yellow-500 to-yellow-600 p-6 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold">B1</h3>
+                            <p class="text-yellow-100">Threshold</p>
+                        </div>
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-mountain text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Intermediate Level</h4>
+                    <p class="text-gray-600 text-sm mb-4">Travel situations, connected text, and experience description.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-semibold" id="progress-text-B1">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div
+class="bg-yellow-500 h-2 rounded-full transition-all duration-300"
+style="width: 0%"
+id="progress-bar-B1"
+></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-600 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-book mr-1"></i>
+                            <span id="vocab-count-B1">0</span> Vocabulary
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-grammar mr-1"></i>
+                            <span id="grammar-count-B1">0</span> Grammar
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-book-open mr-1"></i>
+                            <span id="reading-count-B1">0</span> Reading
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-pen mr-1"></i>
+                            <span id="writing-count-B1">0</span> Writing
+                        </div>
+                    </div>
+                    <button class="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-4 rounded-lg font-semibold transition-colors">
+                        Start Learning
+                    </button>
+                </div>
+            </div>
+
+            <!-- B2 Level -->
+            <div class="level-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer" data-level="B2">
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 p-6 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold">B2</h3>
+                            <p class="text-purple-100">Vantage</p>
+                        </div>
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-rocket text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Upper Intermediate</h4>
+                    <p class="text-gray-600 text-sm mb-4">Complex texts, fluent interaction, and detailed production.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-semibold" id="progress-text-B2">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div
+class="bg-purple-500 h-2 rounded-full transition-all duration-300"
+style="width: 0%"
+id="progress-bar-B2"
+></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-600 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-book mr-1"></i>
+                            <span id="vocab-count-B2">0</span> Vocabulary
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-grammar mr-1"></i>
+                            <span id="grammar-count-B2">0</span> Grammar
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-book-open mr-1"></i>
+                            <span id="reading-count-B2">0</span> Reading
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-pen mr-1"></i>
+                            <span id="writing-count-B2">0</span> Writing
+                        </div>
+                    </div>
+                    <button class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-lg font-semibold transition-colors">
+                        Start Learning
+                    </button>
+                </div>
+            </div>
+
+            <!-- C1-C2 Level -->
+            <div class="level-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer md:col-span-2 lg:col-span-1" data-level="C1-C2">
+                <div class="bg-gradient-to-br from-red-500 to-red-600 p-6 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold">C1-C2</h3>
+                            <p class="text-red-100">Mastery</p>
+                        </div>
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-crown text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Advanced Level</h4>
+                    <p class="text-gray-600 text-sm mb-4">Academic communication, professional contexts, and near-native fluency.</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Progress</span>
+                            <span class="font-semibold" id="progress-text-C1-C2">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div
+class="bg-red-500 h-2 rounded-full transition-all duration-300"
+style="width: 0%"
+id="progress-bar-C1-C2"
+></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-600 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-book mr-1"></i>
+                            <span id="vocab-count-C1-C2">0</span> Vocabulary
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-grammar mr-1"></i>
+                            <span id="grammar-count-C1-C2">0</span> Grammar
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-book-open mr-1"></i>
+                            <span id="reading-count-C1-C2">0</span> Reading
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-pen mr-1"></i>
+                            <span id="writing-count-C1-C2">0</span> Writing
+                        </div>
+                    </div>
+                    <button class="w-full bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-lg font-semibold transition-colors">
+                        Start Learning
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Assessment -->
+        <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+            <div class="max-w-2xl mx-auto">
+                <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-clipboard-check text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Not sure about your level?</h3>
+                <p class="text-gray-600 mb-6">
+                    Take our quick assessment test to determine your current English proficiency level and get personalized recommendations.
+                </p>
+                <button id="assessmentBtn" class="bg-primary hover:bg-secondary text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                    <i class="fas fa-play mr-2"></i>Take Level Assessment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/test-engine.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication and subscription
+            if (!AuthManager.requireSubscription()) {
+                return;
+            }
+
+            const user = AuthManager.getCurrentUser();
+            initializePage(user);
+            loadContentCounts();
+            setupEventListeners();
+            
+            // Check for level parameter in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const selectedLevel = urlParams.get('level');
+            if (selectedLevel) {
+                goToLevel(selectedLevel);
+            }
+        });
+
+        function initializePage(user) {
+            // Set user info
+            const initials = (user.firstName.charAt(0) + user.lastName.charAt(0)).toUpperCase();
+            document.getElementById('userInitials').textContent = initials;
+            document.getElementById('userGreeting').textContent = `Welcome, ${user.firstName}!`;
+
+            // Display current level indicator
+            displayCurrentLevelIndicator(user.progress.currentLevel);
+            
+            // Update progress bars
+            updateProgressBars(user.progress.levelProgress);
+        }
+
+        function displayCurrentLevelIndicator(currentLevel) {
+            const indicator = document.getElementById('currentLevelIndicator');
+            const levelNames = {
+                'A1': 'Breakthrough (Beginner)',
+                'A2': 'Waystage (Elementary)',
+                'B1': 'Threshold (Intermediate)', 
+                'B2': 'Vantage (Upper Intermediate)',
+                'C1-C2': 'Mastery (Advanced)'
+            };
+
+            indicator.innerHTML = `
+                <div class="bg-primary bg-opacity-10 border border-primary border-opacity-20 rounded-xl p-4">
+                    <div class="flex items-center justify-center">
+                        <i class="fas fa-user-graduate text-primary mr-3"></i>
+                        <span class="text-primary font-semibold">
+                            Current Level: ${currentLevel} - ${levelNames[currentLevel]}
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateProgressBars(levelProgress) {
+            const levels = ['A1', 'A2', 'B1', 'B2', 'C1-C2'];
+            
+            levels.forEach(level => {
+                const levelData = levelProgress[level];
+                const avgProgress = (levelData.vocabulary + levelData.grammar + levelData.reading + levelData.writing) / 4;
+                
+                const progressBar = document.getElementById(`progress-bar-${level}`);
+                const progressText = document.getElementById(`progress-text-${level}`);
+                
+                if (progressBar && progressText) {
+                    progressBar.style.width = `${avgProgress}%`;
+                    progressText.textContent = `${Math.round(avgProgress)}%`;
+                }
+            });
+        }
+
+        async function loadContentCounts() {
+            const contentCounts = await TestEngine.getContentCounts();
+            
+            Object.keys(contentCounts).forEach(level => {
+                const counts = contentCounts[level];
+                
+                const vocabElement = document.getElementById(`vocab-count-${level}`);
+                const grammarElement = document.getElementById(`grammar-count-${level}`);
+                const readingElement = document.getElementById(`reading-count-${level}`);
+                const writingElement = document.getElementById(`writing-count-${level}`);
+                
+                if (vocabElement) vocabElement.textContent = counts.vocabulary || 0;
+                if (grammarElement) grammarElement.textContent = counts.grammar || 0;
+                if (readingElement) readingElement.textContent = counts.reading || 0;
+                if (writingElement) writingElement.textContent = counts.writing || 0;
+            });
+        }
+
+        function setupEventListeners() {
+            // User menu toggle
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userMenu = document.getElementById('userMenu');
+            
+            userMenuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userMenu.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', function() {
+                userMenu.classList.add('hidden');
+            });
+
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                AuthManager.logout();
+                window.location.href = '../index.html';
+            });
+
+            // Level card clicks
+            document.querySelectorAll('.level-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const level = this.dataset.level;
+                    goToLevel(level);
+                });
+            });
+
+            // Assessment button
+            document.getElementById('assessmentBtn').addEventListener('click', function() {
+                window.location.href = './assessment.html';
+            });
+        }
+
+        function goToLevel(level) {
+            window.location.href = `./level.html?level=${level}`;
+        }
+    </script>
+</body>
+</html>

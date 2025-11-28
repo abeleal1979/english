@@ -1,0 +1,46 @@
+{
+  "level": "A1",
+  "name": "Beginner A1",
+  "description": "Basic user level - breakthrough/beginner",
+  "prompts": [
+    {
+      "id": 1,
+      "topic": "family",
+      "prompt": "Write about family. Describe simple, familiar topics using basic vocabulary.",
+      "word_count": 50,
+      "time_limit": "15 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    },
+    {
+      "id": 2,
+      "topic": "daily routine",
+      "prompt": "Write about daily routine. Describe simple, familiar topics using basic vocabulary.",
+      "word_count": 50,
+      "time_limit": "15 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    },
+    {
+      "id": 3,
+      "topic": "hobbies",
+      "prompt": "Write about hobbies. Describe simple, familiar topics using basic vocabulary.",
+      "word_count": 50,
+      "time_limit": "15 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    }
+  ]
+}

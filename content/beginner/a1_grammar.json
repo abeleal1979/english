@@ -1,0 +1,57 @@
+{
+  "level": "A1",
+  "name": "Beginner A1",
+  "description": "Basic user level - breakthrough/beginner",
+  "focus_areas": [
+    "present tense",
+    "basic questions",
+    "simple sentences"
+  ],
+  "exercises": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "grammar_point": "present tense",
+      "question": "Choose the correct present tense form:",
+      "sentence": "Example sentence testing present tense",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests present tense usage at A1 level."
+    },
+    {
+      "id": 2,
+      "type": "multiple_choice",
+      "grammar_point": "basic questions",
+      "question": "Choose the correct basic questions form:",
+      "sentence": "Example sentence testing basic questions",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests basic questions usage at A1 level."
+    },
+    {
+      "id": 3,
+      "type": "multiple_choice",
+      "grammar_point": "simple sentences",
+      "question": "Choose the correct simple sentences form:",
+      "sentence": "Example sentence testing simple sentences",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests simple sentences usage at A1 level."
+    }
+  ]
+}

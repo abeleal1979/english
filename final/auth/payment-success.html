@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - English Test Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full space-y-8 p-8">
+        <!-- Success Icon -->
+        <div class="text-center">
+            <div class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-green-100 mb-6">
+                <i class="fas fa-check text-green-600 text-3xl"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Payment Successful!</h1>
+            <p class="text-gray-600 mb-8">Your subscription has been activated successfully.</p>
+        </div>
+
+        <!-- Subscription Details -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Subscription Details</h3>
+            <div id="subscriptionInfo" class="space-y-3">
+                <!-- Subscription info will be populated here -->
+            </div>
+        </div>
+
+        <!-- What's Next -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">What's Next?</h3>
+            <ul class="space-y-3 text-gray-700">
+                <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    Access all 5 proficiency levels (A1, A2, B1, B2, C1-C2)
+                </li>
+                <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    Take interactive exercises and track your progress
+                </li>
+                <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    View detailed performance analytics
+                </li>
+                <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    Start with level assessment or jump to any level
+                </li>
+            </ul>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="space-y-4">
+            <a href="../dashboard/index.html" class="w-full bg-primary hover:bg-secondary text-white py-3 px-6 rounded-lg font-semibold text-center block transition-colors">
+                <i class="fas fa-tachometer-alt mr-2"></i>Go to Dashboard
+            </a>
+            <a href="../levels/index.html" class="w-full bg-accent hover:bg-yellow-500 text-white py-3 px-6 rounded-lg font-semibold text-center block transition-colors">
+                <i class="fas fa-play mr-2"></i>Start Learning Now
+            </a>
+        </div>
+
+        <!-- Email Confirmation -->
+        <div class="text-center text-sm text-gray-600">
+            <i class="fas fa-envelope mr-2"></i>
+            A confirmation email has been sent to your registered email address.
+        </div>
+
+        <!-- Support -->
+        <div class="text-center">
+            <p class="text-sm text-gray-600 mb-2">Need help getting started?</p>
+            <a href="#" class="text-primary hover:text-secondary text-sm font-semibold transition-colors">
+                Contact Support
+            </a>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            if (!AuthManager.isLoggedIn()) {
+                window.location.href = './login.html';
+                return;
+            }
+
+            // Get current user and subscription info
+            const user = AuthManager.getCurrentUser();
+            const subscriptionInfo = AuthManager.getSubscriptionInfo();
+
+            if (!subscriptionInfo) {
+                // If no subscription, redirect to dashboard
+                window.location.href = '../dashboard/index.html';
+                return;
+            }
+
+            displaySubscriptionInfo(subscriptionInfo);
+
+            // Auto-redirect to dashboard after 10 seconds
+            setTimeout(() => {
+                window.location.href = '../dashboard/index.html';
+            }, 10000);
+
+            // Display countdown
+            let countdown = 10;
+            const countdownElement = document.createElement('div');
+            countdownElement.className = 'text-center text-sm text-gray-500 mt-4';
+            countdownElement.innerHTML = `Redirecting to dashboard in <span id="countdown">${countdown}</span> seconds...`;
+            document.querySelector('.space-y-8').appendChild(countdownElement);
+
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                document.getElementById('countdown').textContent = countdown;
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                }
+            }, 1000);
+        });
+
+        function displaySubscriptionInfo(subscription) {
+            const subscriptionInfoElement = document.getElementById('subscriptionInfo');
+            
+            const planNames = {
+                quick: 'Quick Start',
+                standard: 'Standard',
+                premium: 'Premium'
+            };
+
+            const startDate = new Date(subscription.startDate).toLocaleDateString();
+            const endDate = new Date(subscription.endDate).toLocaleDateString();
+
+            subscriptionInfoElement.innerHTML = `
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Plan:</span>
+                    <span class="font-semibold">${planNames[subscription.type]} Plan</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Duration:</span>
+                    <span class="font-semibold">${subscription.days} days</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Amount Paid:</span>
+                    <span class="font-semibold text-primary">$${subscription.price}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Start Date:</span>
+                    <span class="font-semibold">${startDate}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">End Date:</span>
+                    <span class="font-semibold">${endDate}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Days Remaining:</span>
+                    <span class="font-semibold text-green-600">${subscription.daysRemaining} days</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Status:</span>
+                    <span class="font-semibold text-green-600">
+                        <i class="fas fa-check-circle mr-1"></i>Active
+                    </span>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

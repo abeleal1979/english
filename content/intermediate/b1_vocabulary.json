@@ -1,0 +1,218 @@
+{
+  "level": "B1",
+  "name": "Intermediate B1",
+  "description": "Independent user level - threshold",
+  "vocabulary_count": 1000,
+  "exercises": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "word": "early",
+      "question": "What does 'early' mean?",
+      "options": [
+        "Definition A for early",
+        "Definition B for early",
+        "Definition C for early",
+        "Definition D for early"
+      ],
+      "correct_answer": 0,
+      "explanation": "'early' is a common English word at B1 level."
+    },
+    {
+      "id": 2,
+      "type": "multiple_choice",
+      "word": "miles",
+      "question": "What does 'miles' mean?",
+      "options": [
+        "Definition A for miles",
+        "Definition B for miles",
+        "Definition C for miles",
+        "Definition D for miles"
+      ],
+      "correct_answer": 0,
+      "explanation": "'miles' is a common English word at B1 level."
+    },
+    {
+      "id": 3,
+      "type": "multiple_choice",
+      "word": "sound",
+      "question": "What does 'sound' mean?",
+      "options": [
+        "Definition A for sound",
+        "Definition B for sound",
+        "Definition C for sound",
+        "Definition D for sound"
+      ],
+      "correct_answer": 0,
+      "explanation": "'sound' is a common English word at B1 level."
+    },
+    {
+      "id": 4,
+      "type": "multiple_choice",
+      "word": "resource",
+      "question": "What does 'resource' mean?",
+      "options": [
+        "Definition A for resource",
+        "Definition B for resource",
+        "Definition C for resource",
+        "Definition D for resource"
+      ],
+      "correct_answer": 0,
+      "explanation": "'resource' is a common English word at B1 level."
+    },
+    {
+      "id": 5,
+      "type": "multiple_choice",
+      "word": "present",
+      "question": "What does 'present' mean?",
+      "options": [
+        "Definition A for present",
+        "Definition B for present",
+        "Definition C for present",
+        "Definition D for present"
+      ],
+      "correct_answer": 0,
+      "explanation": "'present' is a common English word at B1 level."
+    },
+    {
+      "id": 6,
+      "type": "multiple_choice",
+      "word": "applications",
+      "question": "What does 'applications' mean?",
+      "options": [
+        "Definition A for applications",
+        "Definition B for applications",
+        "Definition C for applications",
+        "Definition D for applications"
+      ],
+      "correct_answer": 0,
+      "explanation": "'applications' is a common English word at B1 level."
+    },
+    {
+      "id": 7,
+      "type": "multiple_choice",
+      "word": "either",
+      "question": "What does 'either' mean?",
+      "options": [
+        "Definition A for either",
+        "Definition B for either",
+        "Definition C for either",
+        "Definition D for either"
+      ],
+      "correct_answer": 0,
+      "explanation": "'either' is a common English word at B1 level."
+    },
+    {
+      "id": 8,
+      "type": "multiple_choice",
+      "word": "ago",
+      "question": "What does 'ago' mean?",
+      "options": [
+        "Definition A for ago",
+        "Definition B for ago",
+        "Definition C for ago",
+        "Definition D for ago"
+      ],
+      "correct_answer": 0,
+      "explanation": "'ago' is a common English word at B1 level."
+    },
+    {
+      "id": 9,
+      "type": "multiple_choice",
+      "word": "document",
+      "question": "What does 'document' mean?",
+      "options": [
+        "Definition A for document",
+        "Definition B for document",
+        "Definition C for document",
+        "Definition D for document"
+      ],
+      "correct_answer": 0,
+      "explanation": "'document' is a common English word at B1 level."
+    },
+    {
+      "id": 10,
+      "type": "multiple_choice",
+      "word": "word",
+      "question": "What does 'word' mean?",
+      "options": [
+        "Definition A for word",
+        "Definition B for word",
+        "Definition C for word",
+        "Definition D for word"
+      ],
+      "correct_answer": 0,
+      "explanation": "'word' is a common English word at B1 level."
+    },
+    {
+      "id": 11,
+      "type": "multiple_choice",
+      "word": "works",
+      "question": "What does 'works' mean?",
+      "options": [
+        "Definition A for works",
+        "Definition B for works",
+        "Definition C for works",
+        "Definition D for works"
+      ],
+      "correct_answer": 0,
+      "explanation": "'works' is a common English word at B1 level."
+    },
+    {
+      "id": 12,
+      "type": "multiple_choice",
+      "word": "material",
+      "question": "What does 'material' mean?",
+      "options": [
+        "Definition A for material",
+        "Definition B for material",
+        "Definition C for material",
+        "Definition D for material"
+      ],
+      "correct_answer": 0,
+      "explanation": "'material' is a common English word at B1 level."
+    },
+    {
+      "id": 13,
+      "type": "multiple_choice",
+      "word": "bill",
+      "question": "What does 'bill' mean?",
+      "options": [
+        "Definition A for bill",
+        "Definition B for bill",
+        "Definition C for bill",
+        "Definition D for bill"
+      ],
+      "correct_answer": 0,
+      "explanation": "'bill' is a common English word at B1 level."
+    },
+    {
+      "id": 14,
+      "type": "multiple_choice",
+      "word": "apr",
+      "question": "What does 'apr' mean?",
+      "options": [
+        "Definition A for apr",
+        "Definition B for apr",
+        "Definition C for apr",
+        "Definition D for apr"
+      ],
+      "correct_answer": 0,
+      "explanation": "'apr' is a common English word at B1 level."
+    },
+    {
+      "id": 15,
+      "type": "multiple_choice",
+      "word": "written",
+      "question": "What does 'written' mean?",
+      "options": [
+        "Definition A for written",
+        "Definition B for written",
+        "Definition C for written",
+        "Definition D for written"
+      ],
+      "correct_answer": 0,
+      "explanation": "'written' is a common English word at B1 level."
+    }
+  ]
+}

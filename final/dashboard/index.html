@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - English Test Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="../index.html" class="flex-shrink-0">
+                        <div class="text-2xl font-bold text-primary">English Test Prep</div>
+                    </a>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#" class="text-primary border-b-2 border-primary px-1 pt-1 pb-4 text-sm font-medium">Dashboard</a>
+                        <a href="../levels/index.html" class="text-gray-500 hover:text-gray-700 px-1 pt-1 pb-4 text-sm font-medium transition-colors">Levels</a>
+                        <a href="#" class="text-gray-500 hover:text-gray-700 px-1 pt-1 pb-4 text-sm font-medium transition-colors">Progress</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:block">
+                        <span id="userGreeting" class="text-gray-700 text-sm"></span>
+                    </div>
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center text-gray-700 hover:text-gray-900 focus:outline-none">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                <span id="userInitials"></span>
+                            </div>
+                            <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                        </button>
+                        <div id="userMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile Settings</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Subscription</a>
+                            <div class="border-t border-gray-100"></div>
+                            <button id="logoutBtn" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sign Out</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h2 id="welcomeMessage" class="text-3xl font-bold text-gray-900 mb-2"></h2>
+            <p class="text-gray-600">Track your progress and continue your English learning journey</p>
+        </div>
+
+        <!-- Subscription Status -->
+        <div id="subscriptionStatus" class="mb-8">
+            <!-- Subscription info will be populated here -->
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-primary text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Current Level</p>
+                        <p id="currentLevel" class="text-2xl font-bold text-gray-900">A1</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-green-500 bg-opacity-10 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Exercises Completed</p>
+                        <p id="exercisesCompleted" class="text-2xl font-bold text-gray-900">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-accent bg-opacity-10 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-star text-accent text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Total Score</p>
+                        <p id="totalScore" class="text-2xl font-bold text-gray-900">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-purple-500 bg-opacity-10 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-purple-500 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Time Spent</p>
+                        <p id="timeSpent" class="text-2xl font-bold text-gray-900">0h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Progress -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Progress Overview -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">Level Progress</h3>
+                <div id="levelProgress" class="space-y-4">
+                    <!-- Level progress will be populated here -->
+                </div>
+            </div>
+
+            <!-- Performance Chart -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">Performance Analytics</h3>
+                <div class="relative h-64">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Access to Levels -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-6">Quick Access to Levels</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- A1 Level -->
+                <div class="level-card border-2 border-gray-200 rounded-lg p-4 hover:border-primary transition-colors cursor-pointer" data-level="A1">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3">
+                            A1
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Breakthrough</h4>
+                        <p class="text-sm text-gray-600 mb-3">Beginner Level</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                            <div
+class="bg-green-500 h-2 rounded-full"
+style="width: 0%"
+id="progress-A1"
+></div>
+                        </div>
+                        <p class="text-xs text-gray-500">0% Complete</p>
+                    </div>
+                </div>
+
+                <!-- A2 Level -->
+                <div class="level-card border-2 border-gray-200 rounded-lg p-4 hover:border-primary transition-colors cursor-pointer" data-level="A2">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3">
+                            A2
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Waystage</h4>
+                        <p class="text-sm text-gray-600 mb-3">Elementary</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                            <div
+class="bg-blue-500 h-2 rounded-full"
+style="width: 0%"
+id="progress-A2"
+></div>
+                        </div>
+                        <p class="text-xs text-gray-500">0% Complete</p>
+                    </div>
+                </div>
+
+                <!-- B1 Level -->
+                <div class="level-card border-2 border-gray-200 rounded-lg p-4 hover:border-primary transition-colors cursor-pointer" data-level="B1">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-yellow-500 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3">
+                            B1
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Threshold</h4>
+                        <p class="text-sm text-gray-600 mb-3">Intermediate</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                            <div
+class="bg-yellow-500 h-2 rounded-full"
+style="width: 0%"
+id="progress-B1"
+></div>
+                        </div>
+                        <p class="text-xs text-gray-500">0% Complete</p>
+                    </div>
+                </div>
+
+                <!-- B2 Level -->
+                <div class="level-card border-2 border-gray-200 rounded-lg p-4 hover:border-primary transition-colors cursor-pointer" data-level="B2">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3">
+                            B2
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Vantage</h4>
+                        <p class="text-sm text-gray-600 mb-3">Upper Inter.</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                            <div
+class="bg-purple-500 h-2 rounded-full"
+style="width: 0%"
+id="progress-B2"
+></div>
+                        </div>
+                        <p class="text-xs text-gray-500">0% Complete</p>
+                    </div>
+                </div>
+
+                <!-- C1-C2 Level -->
+                <div class="level-card border-2 border-gray-200 rounded-lg p-4 hover:border-primary transition-colors cursor-pointer" data-level="C1-C2">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-red-500 text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto mb-3">
+                            C1-C2
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Mastery</h4>
+                        <p class="text-sm text-gray-600 mb-3">Advanced</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                            <div
+class="bg-red-500 h-2 rounded-full"
+style="width: 0%"
+id="progress-C1-C2"
+></div>
+                        </div>
+                        <p class="text-xs text-gray-500">0% Complete</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-6">Recent Activity</h3>
+            <div id="recentActivity" class="space-y-4">
+                <div class="flex items-center text-gray-500 justify-center py-8">
+                    <i class="fas fa-history mr-2"></i>
+                    <span>No recent activity. Start learning to see your progress here!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!AuthManager.requireAuth()) {
+                return;
+            }
+
+            // Check subscription
+            if (!AuthManager.hasActiveSubscription()) {
+                window.location.href = '../auth/register.html';
+                return;
+            }
+
+            const user = AuthManager.getCurrentUser();
+            const subscriptionInfo = AuthManager.getSubscriptionInfo();
+
+            // Initialize dashboard
+            initializeDashboard(user, subscriptionInfo);
+            setupEventListeners();
+            loadUserProgress();
+            createPerformanceChart();
+        });
+
+        function initializeDashboard(user, subscription) {
+            // Set user greeting
+            const now = new Date();
+            const hour = now.getHours();
+            let greeting = 'Good morning';
+            if (hour >= 12 && hour < 17) greeting = 'Good afternoon';
+            else if (hour >= 17) greeting = 'Good evening';
+
+            document.getElementById('userGreeting').textContent = `${greeting}, ${user.firstName}!`;
+            document.getElementById('welcomeMessage').textContent = `${greeting}, ${user.firstName}!`;
+            
+            // Set user initials
+            const initials = (user.firstName.charAt(0) + user.lastName.charAt(0)).toUpperCase();
+            document.getElementById('userInitials').textContent = initials;
+
+            // Display subscription status
+            displaySubscriptionStatus(subscription);
+
+            // Load user stats
+            displayUserStats(user.progress);
+        }
+
+        function displaySubscriptionStatus(subscription) {
+            const statusContainer = document.getElementById('subscriptionStatus');
+            
+            const planNames = {
+                quick: 'Quick Start',
+                standard: 'Standard',
+                premium: 'Premium'
+            };
+
+            const statusClass = subscription.daysRemaining > 7 ? 'bg-green-50 border-green-200' : 
+                               subscription.daysRemaining > 3 ? 'bg-yellow-50 border-yellow-200' : 
+                               'bg-red-50 border-red-200';
+
+            const statusIcon = subscription.daysRemaining > 7 ? 'fas fa-check-circle text-green-500' : 
+                              subscription.daysRemaining > 3 ? 'fas fa-exclamation-triangle text-yellow-500' : 
+                              'fas fa-exclamation-circle text-red-500';
+
+            statusContainer.innerHTML = `
+                <div class="rounded-xl border-2 p-6 ${statusClass}">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="${statusIcon} text-2xl mr-4"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">${planNames[subscription.type]} Plan Active</h3>
+                                <p class="text-gray-600">${subscription.daysRemaining} days remaining</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Expires on</p>
+                            <p class="font-semibold">${new Date(subscription.endDate).toLocaleDateString()}</p>
+                        </div>
+                    </div>
+                    ${subscription.daysRemaining <= 7 ? `
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="text-sm text-gray-700 mb-2">Your subscription is expiring soon!</p>
+                            <button class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
+                                Renew Subscription
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function displayUserStats(progress) {
+            document.getElementById('currentLevel').textContent = progress.currentLevel;
+            document.getElementById('exercisesCompleted').textContent = progress.exercisesCompleted;
+            document.getElementById('totalScore').textContent = progress.totalScore;
+            
+            const hours = Math.floor(progress.timeSpent / 60);
+            const minutes = progress.timeSpent % 60;
+            document.getElementById('timeSpent').textContent = hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+        }
+
+        function loadUserProgress() {
+            const user = AuthManager.getCurrentUser();
+            const levelProgress = document.getElementById('levelProgress');
+            
+            const levels = ['A1', 'A2', 'B1', 'B2', 'C1-C2'];
+            const levelNames = {
+                'A1': 'Breakthrough (Beginner)',
+                'A2': 'Waystage (Elementary)', 
+                'B1': 'Threshold (Intermediate)',
+                'B2': 'Vantage (Upper Intermediate)',
+                'C1-C2': 'Mastery (Advanced)'
+            };
+
+            const colors = {
+                'A1': 'green',
+                'A2': 'blue',
+                'B1': 'yellow',
+                'B2': 'purple',
+                'C1-C2': 'red'
+            };
+
+            let progressHTML = '';
+            
+            levels.forEach(level => {
+                const levelData = user.progress.levelProgress[level];
+                const avgProgress = (levelData.vocabulary + levelData.grammar + levelData.reading + levelData.writing) / 4;
+                
+                progressHTML += `
+                    <div class="border rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-${colors[level]}-500 text-white rounded-full flex items-center justify-center font-bold text-sm mr-3">
+                                    ${level}
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">${levelNames[level]}</h4>
+                                    <p class="text-sm text-gray-600">${Math.round(avgProgress)}% Complete</p>
+                                </div>
+                            </div>
+                            <button class="text-primary hover:text-secondary text-sm font-semibold" onclick="goToLevel('${level}')">
+                                Start Learning
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-xs">
+                            <div>
+                                <p class="text-gray-600 mb-1">Vocabulary</p>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-${colors[level]}-500 h-2 rounded-full" style="width: ${levelData.vocabulary}%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 mb-1">Grammar</p>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-${colors[level]}-500 h-2 rounded-full" style="width: ${levelData.grammar}%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 mb-1">Reading</p>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-${colors[level]}-500 h-2 rounded-full" style="width: ${levelData.reading}%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 mb-1">Writing</p>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-${colors[level]}-500 h-2 rounded-full" style="width: ${levelData.writing}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Update quick access progress
+                const progressBar = document.getElementById(`progress-${level}`);
+                const progressText = progressBar.parentElement.nextElementSibling;
+                if (progressBar && progressText) {
+                    progressBar.style.width = `${avgProgress}%`;
+                    progressText.textContent = `${Math.round(avgProgress)}% Complete`;
+                }
+            });
+
+            levelProgress.innerHTML = progressHTML;
+        }
+
+        function createPerformanceChart() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (window.performanceChart) {
+                window.performanceChart.destroy();
+            }
+
+            const user = AuthManager.getCurrentUser();
+            const levels = ['A1', 'A2', 'B1', 'B2', 'C1-C2'];
+            const skills = ['vocabulary', 'grammar', 'reading', 'writing'];
+            
+            const datasets = skills.map((skill, index) => {
+                const colors = ['#10B981', '#3B82F6', '#F59E0B', '#8B5CF6'];
+                return {
+                    label: skill.charAt(0).toUpperCase() + skill.slice(1),
+                    data: levels.map(level => user.progress.levelProgress[level][skill]),
+                    backgroundColor: colors[index] + '20',
+                    borderColor: colors[index],
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.4
+                };
+            });
+
+            window.performanceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: levels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function setupEventListeners() {
+            // User menu toggle
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userMenu = document.getElementById('userMenu');
+            
+            userMenuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function() {
+                userMenu.classList.add('hidden');
+            });
+
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                AuthManager.logout();
+                window.location.href = '../index.html';
+            });
+
+            // Level card clicks
+            document.querySelectorAll('.level-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const level = this.dataset.level;
+                    goToLevel(level);
+                });
+            });
+        }
+
+        function goToLevel(level) {
+            window.location.href = `../levels/index.html?level=${level}`;
+        }
+    </script>
+</body>
+</html>

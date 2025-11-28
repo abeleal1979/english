@@ -1,0 +1,46 @@
+{
+  "level": "B1",
+  "name": "Intermediate B1",
+  "description": "Independent user level - threshold",
+  "prompts": [
+    {
+      "id": 1,
+      "topic": "education",
+      "prompt": "Write about education. Produce connected text on familiar topics and describe experiences.",
+      "word_count": 150,
+      "time_limit": "20 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    },
+    {
+      "id": 2,
+      "topic": "technology",
+      "prompt": "Write about technology. Produce connected text on familiar topics and describe experiences.",
+      "word_count": 150,
+      "time_limit": "20 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    },
+    {
+      "id": 3,
+      "topic": "travel",
+      "prompt": "Write about travel. Produce connected text on familiar topics and describe experiences.",
+      "word_count": 150,
+      "time_limit": "20 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    }
+  ]
+}

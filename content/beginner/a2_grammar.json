@@ -1,0 +1,57 @@
+{
+  "level": "A2",
+  "name": "Elementary A2",
+  "description": "Basic user level - waystage",
+  "focus_areas": [
+    "past tense",
+    "future expressions",
+    "comparative adjectives"
+  ],
+  "exercises": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "grammar_point": "past tense",
+      "question": "Choose the correct past tense form:",
+      "sentence": "Example sentence testing past tense",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests past tense usage at A2 level."
+    },
+    {
+      "id": 2,
+      "type": "multiple_choice",
+      "grammar_point": "future expressions",
+      "question": "Choose the correct future expressions form:",
+      "sentence": "Example sentence testing future expressions",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests future expressions usage at A2 level."
+    },
+    {
+      "id": 3,
+      "type": "multiple_choice",
+      "grammar_point": "comparative adjectives",
+      "question": "Choose the correct comparative adjectives form:",
+      "sentence": "Example sentence testing comparative adjectives",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "This tests comparative adjectives usage at A2 level."
+    }
+  ]
+}

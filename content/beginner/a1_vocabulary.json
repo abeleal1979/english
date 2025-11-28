@@ -1,0 +1,218 @@
+{
+  "level": "A1",
+  "name": "Beginner A1",
+  "description": "Basic user level - breakthrough/beginner",
+  "vocabulary_count": 300,
+  "exercises": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "word": "the",
+      "question": "What does 'the' mean?",
+      "options": [
+        "Definition A for the",
+        "Definition B for the",
+        "Definition C for the",
+        "Definition D for the"
+      ],
+      "correct_answer": 0,
+      "explanation": "'the' is a common English word at A1 level."
+    },
+    {
+      "id": 2,
+      "type": "multiple_choice",
+      "word": "of",
+      "question": "What does 'of' mean?",
+      "options": [
+        "Definition A for of",
+        "Definition B for of",
+        "Definition C for of",
+        "Definition D for of"
+      ],
+      "correct_answer": 0,
+      "explanation": "'of' is a common English word at A1 level."
+    },
+    {
+      "id": 3,
+      "type": "multiple_choice",
+      "word": "and",
+      "question": "What does 'and' mean?",
+      "options": [
+        "Definition A for and",
+        "Definition B for and",
+        "Definition C for and",
+        "Definition D for and"
+      ],
+      "correct_answer": 0,
+      "explanation": "'and' is a common English word at A1 level."
+    },
+    {
+      "id": 4,
+      "type": "multiple_choice",
+      "word": "to",
+      "question": "What does 'to' mean?",
+      "options": [
+        "Definition A for to",
+        "Definition B for to",
+        "Definition C for to",
+        "Definition D for to"
+      ],
+      "correct_answer": 0,
+      "explanation": "'to' is a common English word at A1 level."
+    },
+    {
+      "id": 5,
+      "type": "multiple_choice",
+      "word": "a",
+      "question": "What does 'a' mean?",
+      "options": [
+        "Definition A for a",
+        "Definition B for a",
+        "Definition C for a",
+        "Definition D for a"
+      ],
+      "correct_answer": 0,
+      "explanation": "'a' is a common English word at A1 level."
+    },
+    {
+      "id": 6,
+      "type": "multiple_choice",
+      "word": "in",
+      "question": "What does 'in' mean?",
+      "options": [
+        "Definition A for in",
+        "Definition B for in",
+        "Definition C for in",
+        "Definition D for in"
+      ],
+      "correct_answer": 0,
+      "explanation": "'in' is a common English word at A1 level."
+    },
+    {
+      "id": 7,
+      "type": "multiple_choice",
+      "word": "for",
+      "question": "What does 'for' mean?",
+      "options": [
+        "Definition A for for",
+        "Definition B for for",
+        "Definition C for for",
+        "Definition D for for"
+      ],
+      "correct_answer": 0,
+      "explanation": "'for' is a common English word at A1 level."
+    },
+    {
+      "id": 8,
+      "type": "multiple_choice",
+      "word": "is",
+      "question": "What does 'is' mean?",
+      "options": [
+        "Definition A for is",
+        "Definition B for is",
+        "Definition C for is",
+        "Definition D for is"
+      ],
+      "correct_answer": 0,
+      "explanation": "'is' is a common English word at A1 level."
+    },
+    {
+      "id": 9,
+      "type": "multiple_choice",
+      "word": "on",
+      "question": "What does 'on' mean?",
+      "options": [
+        "Definition A for on",
+        "Definition B for on",
+        "Definition C for on",
+        "Definition D for on"
+      ],
+      "correct_answer": 0,
+      "explanation": "'on' is a common English word at A1 level."
+    },
+    {
+      "id": 10,
+      "type": "multiple_choice",
+      "word": "that",
+      "question": "What does 'that' mean?",
+      "options": [
+        "Definition A for that",
+        "Definition B for that",
+        "Definition C for that",
+        "Definition D for that"
+      ],
+      "correct_answer": 0,
+      "explanation": "'that' is a common English word at A1 level."
+    },
+    {
+      "id": 11,
+      "type": "multiple_choice",
+      "word": "by",
+      "question": "What does 'by' mean?",
+      "options": [
+        "Definition A for by",
+        "Definition B for by",
+        "Definition C for by",
+        "Definition D for by"
+      ],
+      "correct_answer": 0,
+      "explanation": "'by' is a common English word at A1 level."
+    },
+    {
+      "id": 12,
+      "type": "multiple_choice",
+      "word": "this",
+      "question": "What does 'this' mean?",
+      "options": [
+        "Definition A for this",
+        "Definition B for this",
+        "Definition C for this",
+        "Definition D for this"
+      ],
+      "correct_answer": 0,
+      "explanation": "'this' is a common English word at A1 level."
+    },
+    {
+      "id": 13,
+      "type": "multiple_choice",
+      "word": "with",
+      "question": "What does 'with' mean?",
+      "options": [
+        "Definition A for with",
+        "Definition B for with",
+        "Definition C for with",
+        "Definition D for with"
+      ],
+      "correct_answer": 0,
+      "explanation": "'with' is a common English word at A1 level."
+    },
+    {
+      "id": 14,
+      "type": "multiple_choice",
+      "word": "i",
+      "question": "What does 'i' mean?",
+      "options": [
+        "Definition A for i",
+        "Definition B for i",
+        "Definition C for i",
+        "Definition D for i"
+      ],
+      "correct_answer": 0,
+      "explanation": "'i' is a common English word at A1 level."
+    },
+    {
+      "id": 15,
+      "type": "multiple_choice",
+      "word": "you",
+      "question": "What does 'you' mean?",
+      "options": [
+        "Definition A for you",
+        "Definition B for you",
+        "Definition C for you",
+        "Definition D for you"
+      ],
+      "correct_answer": 0,
+      "explanation": "'you' is a common English word at A1 level."
+    }
+  ]
+}

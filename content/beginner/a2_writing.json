@@ -1,0 +1,46 @@
+{
+  "level": "A2",
+  "name": "Elementary A2",
+  "description": "Basic user level - waystage",
+  "prompts": [
+    {
+      "id": 1,
+      "topic": "family",
+      "prompt": "Write about family. Write about familiar topics and express immediate needs.",
+      "word_count": 100,
+      "time_limit": "15 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    },
+    {
+      "id": 2,
+      "topic": "daily routine",
+      "prompt": "Write about daily routine. Write about familiar topics and express immediate needs.",
+      "word_count": 100,
+      "time_limit": "15 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    },
+    {
+      "id": 3,
+      "topic": "hobbies",
+      "prompt": "Write about hobbies. Write about familiar topics and express immediate needs.",
+      "word_count": 100,
+      "time_limit": "15 minutes",
+      "criteria": [
+        "Grammar accuracy",
+        "Vocabulary usage",
+        "Task completion",
+        "Coherence and cohesion"
+      ]
+    }
+  ]
+}
